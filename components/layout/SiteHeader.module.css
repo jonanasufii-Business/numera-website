@@ -1,0 +1,186 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur) var(--ease);
+}
+
+/* Blur lives on a pseudo-element so the fixed mobile panel isn't trapped
+   inside the header's containing block. */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(248, 246, 241, 0.86);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+}
+
+.header[data-scrolled="true"] {
+  border-bottom-color: var(--line);
+}
+
+.bar {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.logo {
+  flex-shrink: 0;
+  display: block;
+  border-radius: 4px;
+}
+
+.desktopNav {
+  display: none;
+  margin-inline: auto;
+}
+
+.desktopNav ul {
+  list-style: none;
+  display: flex;
+  gap: var(--space-1);
+}
+
+.desktopNav a,
+.login {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 0.8rem;
+  border-radius: var(--radius-control);
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.desktopNav a:hover,
+.login:hover {
+  color: var(--charcoal);
+  background: rgba(29, 29, 27, 0.05);
+}
+
+.desktopNav a[aria-current="page"] {
+  color: var(--charcoal);
+  box-shadow: inset 0 -2px 0 var(--champagne);
+  border-radius: 0;
+}
+
+.actions {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.toggle {
+  margin-left: auto;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  border-radius: var(--radius-control);
+}
+
+.toggleIcon,
+.toggleIcon::before,
+.toggleIcon::after {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--charcoal);
+  transition: transform var(--dur) var(--ease), opacity var(--dur);
+}
+
+.toggleIcon {
+  position: relative;
+}
+
+.toggleIcon::before,
+.toggleIcon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.toggleIcon::before {
+  top: -7px;
+}
+
+.toggleIcon::after {
+  top: 7px;
+}
+
+.toggleIcon[data-open="true"] {
+  background: transparent;
+}
+
+.toggleIcon[data-open="true"]::before {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.toggleIcon[data-open="true"]::after {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.mobile {
+  position: fixed;
+  inset: var(--header-h) 0 0 0;
+  background: var(--ivory);
+  padding: var(--space-5) var(--gutter) var(--space-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  overflow-y: auto;
+}
+
+.mobile[hidden] {
+  display: none;
+}
+
+.mobile ul {
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.mobile li {
+  border-bottom: 1px solid var(--line);
+}
+
+.mobile li a {
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: var(--display-weight);
+  letter-spacing: calc(var(--display-tracking) * 0.07);
+  color: var(--charcoal);
+  text-decoration: none;
+}
+
+.mobileActions {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 1040px) {
+  .desktopNav,
+  .actions {
+    display: flex;
+  }
+
+  .toggle,
+  .mobile {
+    display: none !important;
+  }
+}

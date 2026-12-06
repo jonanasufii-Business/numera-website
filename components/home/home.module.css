@@ -1,0 +1,271 @@
+/* ---- Origins (dark) ---- */
+.origins {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.originsMark {
+  width: clamp(140px, 30vw, 360px);
+  position: relative;
+}
+
+.originsMark::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 100vw;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--champagne), rgba(201, 173, 134, 0));
+}
+
+.originsCopy {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.details {
+  list-style: none;
+  display: grid;
+  gap: var(--space-5) var(--space-6);
+  margin-top: var(--space-4);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line-inverse);
+}
+
+.details h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--ivory);
+  margin-bottom: 4px;
+}
+
+.details p {
+  color: var(--text-inverse-2);
+  font-size: var(--fs-small);
+  max-width: 36ch;
+}
+
+@media (min-width: 720px) {
+  .details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 980px) {
+  .origins {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: var(--space-8);
+    align-items: center;
+  }
+  .originsMark::after {
+    display: none;
+  }
+}
+
+/* ---- Audiences ---- */
+.audiences {
+  list-style: none;
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+
+.audiences li {
+  display: grid;
+  gap: 6px;
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.audiences p {
+  color: var(--text-2);
+  max-width: 44ch;
+}
+
+@media (min-width: 760px) {
+  .audiences {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-7);
+  }
+}
+
+@media (min-width: 1100px) {
+  .audiences {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.audiencesLink {
+  margin-top: var(--space-5);
+  font-weight: 500;
+}
+
+/* ---- Closing ---- */
+.closing {
+  border-top: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+}
+
+.closing::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22%;
+  height: 1.5px;
+  background: var(--champagne);
+  opacity: 0.7;
+}
+
+.closingInner {
+  display: grid;
+  gap: var(--space-6);
+  position: relative;
+}
+
+.closingTitle {
+  max-width: 14ch;
+  font-size: clamp(2.25rem, 1.3rem + 4.2vw, 4.5rem);
+}
+
+.closingSide {
+  display: grid;
+  gap: var(--space-5);
+  align-content: end;
+  background: var(--ivory);
+  padding-block: var(--space-3);
+}
+
+@media (min-width: 980px) {
+  .closingInner {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: var(--space-8);
+    align-items: end;
+  }
+}
+
+/* ---- Local by default ---- */
+.localWrap {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 980px) {
+  .localWrap {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-8);
+    align-items: center;
+  }
+}
+
+.local {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.localControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+}
+
+.seg button {
+  border: 0;
+  background: none;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+
+.seg button[aria-pressed="true"] {
+  background: var(--charcoal);
+  color: var(--ivory);
+}
+
+.invoice {
+  margin: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-frame);
+  padding: 18px 20px;
+  font-size: var(--fs-small);
+}
+
+.invoice > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+
+.invoice dt {
+  color: var(--text-3);
+}
+
+.invoice dd {
+  margin: 0;
+  font-weight: 560;
+  text-align: right;
+}
+
+.invoice .invoiceHead {
+  border-top: 0;
+  align-items: center;
+  padding-top: 0;
+}
+
+.invoiceHead dd {
+  font-weight: 600;
+  font-size: 1rem;
+  text-align: left;
+}
+
+.invoice .invoiceTotal {
+  border-top: 1px solid var(--line-strong);
+}
+
+.invoiceTotal dt,
+.invoiceTotal dd {
+  color: var(--charcoal);
+  font-weight: 600;
+}
+
+.localNote {
+  font-size: var(--fs-caption);
+  color: var(--text-3);
+}
+
+.localPoints {
+  list-style: none;
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.localPoints li {
+  padding-left: 22px;
+  position: relative;
+  color: var(--text-2);
+}
+
+.localPoints li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 12px;
+  height: 1.5px;
+  background: var(--bronze);
+}

@@ -1,0 +1,236 @@
+.flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+}
+
+/* ---- The ribbon track ---- */
+.track {
+  list-style: none;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.trackLine {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 21px;
+  height: 2px;
+  background: var(--beige);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.trackFill {
+  position: absolute;
+  inset: 0;
+  background: var(--bronze);
+  transform-origin: 0 50%;
+  transition: transform 520ms var(--ease);
+}
+
+.step {
+  position: relative;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 10px 2px 6px;
+  border: 0;
+  background: none;
+  color: var(--text-3);
+  border-radius: var(--radius-control);
+  min-height: 72px;
+}
+
+.step:hover {
+  color: var(--charcoal);
+}
+
+.node {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ivory);
+  border: 2px solid var(--beige);
+  transition:
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.step[data-state="done"] .node {
+  background: var(--bronze);
+  border-color: var(--bronze);
+}
+
+.step[data-state="current"] .node {
+  border-color: var(--bronze);
+  background: var(--paper);
+  box-shadow: 0 0 0 6px rgba(201, 173, 134, 0.28);
+  transform: scale(1.08);
+}
+
+.step[data-state="current"] {
+  color: var(--charcoal);
+}
+
+.stepName {
+  font-size: clamp(0.75rem, 0.65rem + 0.4vw, 0.9375rem);
+  font-weight: 560;
+  letter-spacing: -0.005em;
+}
+
+/* ---- Body ---- */
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+@media (min-width: 980px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: var(--space-8);
+    align-items: start;
+  }
+}
+
+.side {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.count {
+  font-size: var(--fs-caption);
+  color: var(--text-3);
+}
+
+.stageTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+  font-weight: var(--display-weight);
+  letter-spacing: calc(var(--display-tracking) * 0.10);
+  line-height: 1.1;
+}
+
+.stageTitle span {
+  font-family: var(--font-sans);
+  font-size: 0.5em;
+  letter-spacing: 0;
+  color: var(--text-3);
+  vertical-align: middle;
+  margin-left: 0.4em;
+}
+
+.summary {
+  color: var(--text-2);
+  max-width: 48ch;
+  min-height: 3.2em;
+}
+
+.ledger {
+  margin: var(--space-2) 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.cell {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 14px 16px;
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  transition:
+    border-color 400ms var(--ease),
+    box-shadow 400ms var(--ease);
+}
+
+.cell[data-changed="true"] {
+  border-color: var(--champagne);
+  box-shadow: inset 3px 0 0 var(--bronze);
+}
+
+.cell dt {
+  font-size: var(--fs-small);
+  color: var(--text-3);
+}
+
+.cell dd {
+  margin: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.cell strong {
+  font-weight: 600;
+  font-size: 1.0625rem;
+}
+
+.cell span {
+  font-size: var(--fs-caption);
+  color: var(--text-3);
+}
+
+@media (max-width: 520px) {
+  .cell {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.units {
+  margin-left: auto;
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+}
+
+.units button {
+  border: 0;
+  background: none;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+
+.units button[aria-pressed="true"] {
+  background: var(--charcoal);
+  color: var(--ivory);
+}
+
+.docWrap {
+  position: relative;
+  min-width: 0;
+}
+
+.doc {
+  view-transition-name: order-doc;
+}
+
+@media (min-width: 980px) {
+  .docWrap {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+  }
+}

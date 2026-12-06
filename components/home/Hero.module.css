@@ -1,0 +1,225 @@
+.hero {
+  padding-top: clamp(2.5rem, 1.5rem + 4vw, 5.5rem);
+  padding-bottom: var(--section-y);
+  position: relative;
+}
+
+.inner {
+  display: grid;
+  gap: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 44rem;
+}
+
+.title {
+  max-width: 11ch;
+}
+
+.lead {
+  max-width: 46ch;
+}
+
+.visual {
+  position: relative;
+}
+
+.frame {
+  transform-origin: 50% 0;
+}
+
+/* One scroll-linked moment: the product settles flat as it comes into view. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .frame {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: perspective(1400px) rotateX(9deg) translateY(28px) scale(0.97);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Page-load: headline and product arrive together, once. */
+@media (prefers-reduced-motion: no-preference) {
+  .copy {
+    animation: rise 700ms var(--ease) both;
+  }
+  .visual {
+    animation: rise 900ms 120ms var(--ease) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 1100px) {
+  .inner {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+  }
+  .visual {
+    margin-right: calc(var(--gutter) * -1);
+  }
+}
+
+/* ---- Live overview ---- */
+.live {
+  display: grid;
+  gap: 14px;
+}
+
+.liveKpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 560px) {
+  .liveKpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.fig {
+  background: var(--ivory);
+  border-radius: var(--radius-card);
+  padding: 12px 14px;
+  display: grid;
+  gap: 2px;
+  border: 1px solid transparent;
+  transition: border-color 400ms var(--ease), background-color 400ms var(--ease);
+}
+
+.fig[data-changed="true"] {
+  border-color: var(--champagne);
+  background: #fbf7f0;
+}
+
+.figLabel {
+  font-size: 0.75rem;
+  color: var(--text-3);
+}
+
+.figValue {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.fig[data-changed="true"] .figValue {
+  animation: tick 500ms var(--ease);
+}
+
+@keyframes tick {
+  from {
+    transform: translateY(6px);
+    opacity: 0.3;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.feedHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.pause {
+  border: 0;
+  background: none;
+  color: var(--bronze-deep);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 6px 4px;
+  min-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.feed {
+  list-style: none;
+  display: grid;
+}
+
+.feedItem {
+  display: grid;
+  grid-template-columns: 44px 76px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+
+.feedItem[data-new="true"] {
+  animation: slideIn 520ms var(--ease);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.feedTime {
+  color: var(--text-3);
+  font-size: 0.8125rem;
+}
+
+.feedKind {
+  font-size: 0.75rem;
+  font-weight: 560;
+  color: var(--text-2);
+}
+
+.feedKind[data-kind="Payment"] {
+  color: var(--ok);
+}
+
+.feedKind[data-kind="Stock"] {
+  color: var(--warn);
+}
+
+.feedText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .feedItem {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+  .feedKind {
+    display: none;
+  }
+}
