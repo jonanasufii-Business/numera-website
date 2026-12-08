@@ -1,17 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { AppFrame } from "@/components/product/AppFrame";
-import {
-  CustomerPreview,
-  DashboardPreview,
-  DeliveriesPreview,
-  FinancePreview,
-  InventoryPreview,
-  SalesPreview,
-  SmartOrderingPreview,
-  SupplierPreview,
-} from "@/components/product/ModulePreviews";
+import { APP_PREVIEWS } from "@/components/product/AppPreviews";
 import { track } from "@/lib/analytics";
 import { withViewTransition } from "@/lib/hooks";
 import { MODULE_ICONS, OPEN_MODULE_EVENT } from "@/lib/module-icons";
@@ -22,57 +12,57 @@ const MODULES = [
     id: "dashboard",
     name: "Dashboard",
     short: "The day at a glance",
-    value: "Sales, money owed, deliveries and stock warnings on one screen, so you start the day knowing what needs you.",
-    Preview: DashboardPreview,
+    value: "Revenue, collections, cash flow, profit and who owes you, on one screen with charts for the period you choose.",
+    Preview: APP_PREVIEWS.dashboard,
   },
   {
     id: "inventory",
     name: "Inventory",
     short: "Stock you can trust",
-    value: "On-hand, reserved and available quantities for every product, in pieces, square metres or boxes, with the full movement history.",
-    Preview: InventoryPreview,
+    value: "Stock, reserved and available quantities for every product, in pieces, m² or packs, with each product\u2019s full movement and purchase-price history.",
+    Preview: APP_PREVIEWS.inventory,
   },
   {
     id: "customers",
     name: "Customers",
     short: "Every customer's full story",
-    value: "Offers, reservations, deliveries, invoices, payments and returns for each customer in one timeline, with balances always current.",
-    Preview: CustomerPreview,
+    value: "Every reservation, delivery note, invoice, payment and return in one statement per client, in EUR and MKD, ready to export.",
+    Preview: APP_PREVIEWS.customers,
   },
   {
     id: "sales",
-    name: "Sales",
-    short: "Offers to invoices",
-    value: "Create offers and quotations, turn accepted ones into reservations, proformas and invoices without retyping anything.",
-    Preview: SalesPreview,
+    name: "Price list",
+    short: "Prices, discounts and offers",
+    value: "Price lists with discount rules and wholesale prices in EUR and MKD, plus calculators and offers in a few clicks.",
+    Preview: APP_PREVIEWS.sales,
   },
   {
     id: "suppliers",
     name: "Suppliers",
     short: "What you owe, and to whom",
-    value: "Purchases, supplier invoices, payments and returns per supplier, so you always know your obligations and when they're due.",
-    Preview: SupplierPreview,
+    value: "Purchases, supplier invoices, payments and returns per supplier, with a running balance and PDF or Excel exports.",
+    Preview: APP_PREVIEWS.suppliers,
   },
   {
     id: "deliveries",
     name: "Deliveries",
     short: "Plan, dispatch, confirm",
-    value: "Plan the day's deliveries, print dispatch notes and handle partial deliveries. Delivered goods leave stock automatically.",
-    Preview: DeliveriesPreview,
+    value: "Today\u2019s deliveries with status and payment at a glance, plus a task list for drivers and warehouse staff.",
+    Preview: APP_PREVIEWS.deliveries,
   },
   {
     id: "finance",
     name: "Finance",
     short: "Where the money is",
-    value: "Receivables, payables, payments, expenses and salaries brought together in clear operational reports.",
-    Preview: FinancePreview,
+    value: "What clients owe you, what you owe suppliers, inventory value and monthly profit, brought together in one overview.",
+    Preview: APP_PREVIEWS.finance,
   },
   {
     id: "smart-ordering",
     name: "Smart Ordering",
     short: "What to buy next",
-    value: "Suggested purchase quantities based on recent sales, current stock, reservations and supplier delivery times.",
-    Preview: SmartOrderingPreview,
+    value: "Which products are out of stock or below their threshold, and how much to order, based on recent sales, reservations and your coverage target.",
+    Preview: APP_PREVIEWS["smart-ordering"],
   },
 ] as const;
 
@@ -145,11 +135,9 @@ export function ModuleExplorer() {
       </div>
 
       <div id="module-panel" role="tabpanel" aria-labelledby={`tab-${mod.id}`} className={styles.panel}>
-        <AppFrame title={mod.name} className={styles.frame}>
-          <div className={styles.previewBody}>
-            <Preview />
-          </div>
-        </AppFrame>
+        <div className={styles.frame}>
+          <Preview />
+        </div>
         <p className={styles.value}>{mod.value}</p>
       </div>
     </div>

@@ -6,7 +6,7 @@ import styles from "./ModuleStrip.module.css";
 const STRIP = [
   { id: "inventory", name: "Inventory" },
   { id: "customers", name: "Customers" },
-  { id: "sales", name: "Offers and invoices" },
+  { id: "sales", name: "Price list and offers" },
   { id: "deliveries", name: "Deliveries" },
   { id: "suppliers", name: "Suppliers" },
   { id: "finance", name: "Payments and finance" },

@@ -1,81 +1,78 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
-import { formatNumber, products } from "@/content/demo-data";
+import { formatNumber, products, type AnalysisDays } from "@/content/demo-data";
 import { track } from "@/lib/analytics";
-import {
-  BUSY_SEASON_FACTOR,
-  OVERSTOCK_DAYS,
-  statusLabel,
-  statusTone,
-  suggest,
-  type StockStatus,
-  type Suggestion,
-} from "@/lib/smart-ordering";
+import { OVERSTOCK_DAYS, statusLabel, statusTone, suggest, type StockStatus, type Suggestion } from "@/lib/smart-ordering";
 import styles from "./SmartOrdering.module.css";
 
 /**
- * Interactive, illustrative Smart Ordering demo:
- * a stock health map of the whole catalogue plus a reorder list where every
- * suggested quantity explains itself. Simplified logic; invented data.
+ * Interactive, illustrative Smart Ordering demo using the same inputs as the
+ * Numera app: sales analysis period, coverage days and a threshold per
+ * product. A stock health map of the catalogue, plus a reorder list where
+ * every suggested quantity explains itself. Simplified logic; invented data.
  */
 
 /* A deterministic "catalogue" for the health map (illustrative). */
 const MAP_ITEMS = (() => {
   const names = [
-    "Porcelain 60×60 Beige", "Porcelain 60×60 Grey", "Porcelain 120×60 Stone", "Wall tile 30×60 White", "Wall tile 25×40 Sand",
+    "Alba Beige 60×60", "Stone Grey 120×60", "Porcelain 60×60 Grey", "Wall tile 30×60 White", "Wall tile 25×40 Sand",
     "Mosaic 30×30 Marble", "Terrace tile 40×40", "Wood-look plank 20×120", "Tile adhesive C2TE", "Tile adhesive C1",
     "Flexible adhesive S1", "Grout 5 kg Grey", "Grout 5 kg White", "Epoxy grout 2 kg", "Silicone, white",
     "Waterproofing kit", "Primer 5 L", "Leveling clips", "Tile spacers 2 mm", "Edge trim, aluminium",
-    "Shower mixer, chrome", "Basin mixer, chrome", "Wall-hung WC", "Concealed cistern", "WC seat, soft-close",
+    "Thermostatic shower mixer", "Basin mixer, chrome", "Wall-hung WC", "Concealed cistern", "WC seat, soft-close",
     "Washbasin 60 cm", "Vanity unit 80 cm", "Shower tray 90×90", "Shower screen 90 cm", "Linear drain 80 cm",
     "Bath panel", "Towel radiator", "Mirror cabinet", "Floor drain", "Kitchen sink, steel",
     "Cement 25 kg", "Plaster 30 kg", "Insulation board", "Drywall screws", "Construction foam",
   ];
-  let seed = 7;
+  let seed = 11;
   const rand = () => {
     seed = (seed * 9301 + 49297) % 233280;
     return seed / 233280;
   };
   return names.map((name, i) => {
     const r = rand();
-    const lead = [3, 5, 7, 10, 14][Math.floor(rand() * 5)];
-    // skew toward healthy, with a few problems and a few overstocks
-    const days = i === 20 ? 0 : r < 0.12 ? rand() * lead : r < 0.3 ? lead + rand() * 10 : r > 0.9 ? 95 + rand() * 200 : lead + 16 + rand() * 50;
-    return { name, lead, days };
+    const days = i === 1 || i === 20 ? 0 : r < 0.12 ? 0 : r < 0.3 ? 1 + rand() * 5 : r > 0.9 ? 130 + rand() * 200 : 12 + rand() * 80;
+    const below = days > 0 && days < 7;
+    return { name, days, below };
   });
 })();
 
-function mapStatus(days: number, lead: number, coverage: number): StockStatus {
+const PERIOD_FACTOR: Record<AnalysisDays, number> = { 30: 1, 60: 1.08, 90: 1.15 };
+
+function mapStatus(days: number, below: boolean): StockStatus {
   if (days <= 0) return "out";
-  if (days < lead) return "urgent";
-  if (days < lead + coverage) return "soon";
+  if (below) return "below";
   if (days > OVERSTOCK_DAYS) return "overstock";
   return "healthy";
 }
 
-const ORDER: StockStatus[] = ["out", "urgent", "soon", "healthy", "overstock"];
+const ORDER: StockStatus[] = ["out", "below", "healthy", "overstock"];
+const PERIODS: AnalysisDays[] = [30, 60, 90];
 
 export function SmartOrdering() {
-  const [coverage, setCoverage] = useState(14);
-  const [busy, setBusy] = useState(false);
+  const [coverage, setCoverage] = useState(30);
+  const [analysis, setAnalysis] = useState<AnalysisDays>(30);
   const [open, setOpen] = useState<string | null>("p1");
   const [hovered, setHovered] = useState<number | null>(null);
   const [drafts, setDrafts] = useState<string | null>(null);
   const sliderId = useId();
 
   const rows = useMemo(
-    () => products.map((p) => suggest(p, { coverageDays: coverage, busySeason: busy })).sort((a, b) => a.rank - b.rank),
-    [coverage, busy],
+    () =>
+      products
+        .map((p) => suggest(p, { coverageDays: coverage, analysisDays: analysis }))
+        .sort((a, b) => a.rank - b.rank || b.quantity - a.quantity),
+    [coverage, analysis],
   );
 
   const map = useMemo(
     () =>
       MAP_ITEMS.map((m) => {
-        const days = busy ? m.days / BUSY_SEASON_FACTOR : m.days;
-        return { ...m, days, status: mapStatus(days, m.lead, coverage) };
+        const days = m.days * PERIOD_FACTOR[analysis];
+        return { ...m, days, status: mapStatus(days, m.below) };
       }),
-    [coverage, busy],
+    [analysis],
   );
 
   const counts = ORDER.map((s) => ({ s, n: map.filter((m) => m.status === s).length }));
@@ -87,7 +84,7 @@ export function SmartOrdering() {
     const g: Record<string, number> = {};
     toOrder.forEach((r) => (g[r.product.supplier] = (g[r.product.supplier] ?? 0) + 1));
     const list = Object.entries(g).map(([s, n]) => `${s} (${n} ${n === 1 ? "item" : "items"})`);
-    setDrafts(list.length ? `Draft purchase orders ready for review: ${list.join(", ")}. In this demo nothing is sent.` : "Nothing to order right now.");
+    setDrafts(list.length ? `Order list ready per supplier: ${list.join(", ")}. In this demo nothing is sent.` : "Nothing to order right now.");
     track("smart_ordering_drafts");
   };
 
@@ -95,12 +92,12 @@ export function SmartOrdering() {
     <div className={styles.wrap}>
       <div className={styles.controls}>
         <div className={styles.slider}>
-          <label htmlFor={sliderId}>Keep enough stock for</label>
+          <label htmlFor={sliderId}>Coverage</label>
           <input
             id={sliderId}
             type="range"
             min={7}
-            max={30}
+            max={60}
             step={1}
             value={coverage}
             onChange={(e) => {
@@ -112,19 +109,23 @@ export function SmartOrdering() {
             {coverage} days
           </output>
         </div>
-        <button
-          type="button"
-          className={styles.toggle}
-          aria-pressed={busy}
-          onClick={() => {
-            setBusy((b) => !b);
-            setDrafts(null);
-            track("smart_ordering_season");
-          }}
-        >
-          <span className={styles.switch} aria-hidden="true" />
-          Busy season (+30% sales)
-        </button>
+        <div className={styles.period} role="group" aria-label="Sales analysis period">
+          <span>Sales analysis</span>
+          {PERIODS.map((d) => (
+            <button
+              key={d}
+              type="button"
+              aria-pressed={analysis === d}
+              onClick={() => {
+                setAnalysis(d);
+                setDrafts(null);
+                track("smart_ordering_period", { days: d });
+              }}
+            >
+              {d} days
+            </button>
+          ))}
+        </div>
         <span className="demo-flag">Illustrative data and simplified logic</span>
       </div>
 
@@ -138,15 +139,15 @@ export function SmartOrdering() {
           <ul className={styles.map} aria-label="Stock health of all products" onMouseLeave={() => setHovered(null)}>
             {map.map((m, i) => (
               <li key={m.name}>
-              <button
-                type="button"
-                className={styles.tile}
-                data-status={m.status}
-                aria-label={`${m.name}: ${statusLabel[m.status]}`}
-                onMouseEnter={() => setHovered(i)}
-                onFocus={() => setHovered(i)}
-                onBlur={() => setHovered(null)}
-              />
+                <button
+                  type="button"
+                  className={styles.tile}
+                  data-status={m.status}
+                  aria-label={`${m.name}: ${statusLabel[m.status]}`}
+                  onMouseEnter={() => setHovered(i)}
+                  onFocus={() => setHovered(i)}
+                  onBlur={() => setHovered(null)}
+                />
               </li>
             ))}
           </ul>
@@ -154,8 +155,7 @@ export function SmartOrdering() {
             {focus ? (
               <>
                 <strong>{focus.name}</strong>: {statusLabel[focus.status].toLowerCase()},{" "}
-                {focus.days <= 0 ? "no stock left" : `about ${formatNumber(focus.days)} days of stock`}, supplier delivers in{" "}
-                {focus.lead} days.
+                {focus.days <= 0 ? "nothing available" : `about ${formatNumber(focus.days)} days of sales available`}.
               </>
             ) : (
               "Point at a square to see the product."
@@ -183,7 +183,7 @@ export function SmartOrdering() {
                 key={r.product.id}
                 s={r}
                 coverage={coverage}
-                busy={busy}
+                analysis={analysis}
                 open={open === r.product.id}
                 onToggle={() => setOpen(open === r.product.id ? null : r.product.id)}
               />
@@ -196,7 +196,7 @@ export function SmartOrdering() {
                 : "Nothing to order right now"}
             </span>
             <button type="button" className="btn btn--small" onClick={groupDrafts}>
-              Group into supplier orders
+              Group by supplier
             </button>
           </div>
           <p className={styles.drafts} aria-live="polite">
@@ -211,59 +211,66 @@ export function SmartOrdering() {
 function ReorderRow({
   s,
   coverage,
-  busy,
+  analysis,
   open,
   onToggle,
 }: {
   s: Suggestion;
   coverage: number;
-  busy: boolean;
+  analysis: AnalysisDays;
   open: boolean;
   onToggle: () => void;
 }) {
   const p = s.product;
-  const dec = p.pack % 1 ? 1 : 0;
-  const n = (x: number) => formatNumber(x, 1);
-  const cover = s.daysOfCover <= 0 ? "no stock free" : `${n(s.daysOfCover)} days of stock`;
-  const qty = s.quantity > 0 ? `${formatNumber(s.quantity, dec)} ${p.unit}` : "—";
-  const packs = s.quantity > 0 && p.packLabel ? `${s.packs} ${p.packLabel}` : null;
-  const width = Math.max(3, Math.min(100, (Math.max(0, s.daysOfCover) / (p.leadTime + coverage)) * 100));
+  const n = (x: number, d = 1) => formatNumber(x, d);
+  const cover = s.available <= 0 ? "nothing available" : `${n(s.available, 2)} ${p.unit} available`;
+  const qty = s.quantity > 0 ? `${formatNumber(s.quantity)} ${p.unit}` : "—";
+  const width = Math.max(3, Math.min(100, (s.available / Math.max(s.need, 1)) * 100));
   const panelId = `why-${p.id}`;
+  const usesThreshold = p.threshold > s.pace * coverage;
 
   let why: React.ReactNode;
   if (s.quantity > 0) {
     why = (
       <ol className={styles.steps}>
         <li>
-          Sells about <b>{n(s.pace)} {p.unit} a day</b>
-          {busy ? " (busy season +30%)" : ""}.
+          Sold <b>{n(p.sold[analysis])} {p.unit}</b> in the last {analysis} days, about <b>{n(s.pace, 2)} a day</b>.
         </li>
         <li>
-          {p.supplier} delivers in <b>{p.leadTime} days</b>, and you want <b>{coverage} days</b> of stock after that.
+          {usesThreshold ? (
+            <>
+              {coverage} days of sales would be {n(s.pace * coverage)} {p.unit}, but the threshold is <b>{p.threshold}</b>, so
+              Numera plans for {p.threshold}.
+            </>
+          ) : (
+            <>
+              To cover <b>{coverage} days</b> you need {n(s.pace, 2)} × {coverage} = <b>{n(s.need)} {p.unit}</b>.
+            </>
+          )}
         </li>
         <li>
-          {n(s.pace)} × {p.leadTime + coverage} days{p.reserved ? ` + ${n(p.reserved)} reserved for customers` : ""} ={" "}
+          {n(p.onHand, 2)} in stock{p.reserved ? `, ${n(p.reserved, 2)} reserved for customers` : ""}, so{" "}
           <b>
-            {formatNumber(s.target)} {p.unit} needed
+            {n(s.available, 2)} {p.unit} available
           </b>
           .
         </li>
         <li>
-          You have {formatNumber(p.onHand)} on hand, so order{" "}
-          <b>
-            {qty}
-            {packs ? ` (${packs})` : ""}
-          </b>
-          {p.pack > 1 || dec ? `, rounded up to full ${p.packLabel ?? `packs of ${p.pack}`}` : ""}.
+          Suggested order: <b>{qty}</b>.
         </li>
       </ol>
     );
   } else if (s.status === "overstock") {
-    why = <p>About {formatNumber(s.daysOfCover)} days of stock at the current pace. Nothing to order; consider promoting it or pausing purchases.</p>;
+    why = (
+      <p>
+        About {formatNumber(s.daysOfCover)} days of sales available at the current pace. Nothing to order; consider promoting
+        it or pausing purchases.
+      </p>
+    );
   } else {
     why = (
       <p>
-        {cover}, more than the {p.leadTime}-day delivery time plus your {coverage}-day target. Nothing to order today.
+        {cover}, above the threshold of {p.threshold}. Nothing to order today.
       </p>
     );
   }
@@ -283,7 +290,6 @@ function ReorderRow({
         <span className={`status status--${statusTone[s.status]}`}>{statusLabel[s.status]}</span>
         <span className={styles.qty}>
           <span className="tnum">{qty}</span>
-          {packs && <span className={styles.packs}>{packs}</span>}
         </span>
       </button>
       <div id={panelId} className={styles.why} hidden={!open}>

@@ -1,6 +1,6 @@
 import {
   ChartColumn,
-  FileText,
+  Tags,
   Handshake,
   LayoutDashboard,
   PackageSearch,
@@ -16,7 +16,7 @@ export const MODULE_ICONS: Record<string, LucideIcon> = {
   dashboard: LayoutDashboard,
   inventory: Boxes,
   customers: Users,
-  sales: FileText,
+  sales: Tags,
   suppliers: Handshake,
   deliveries: Truck,
   finance: Wallet,

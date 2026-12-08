@@ -146,10 +146,14 @@ export function AskNumera() {
 /* ---------- Answers ---------- */
 
 function StockAnswer() {
-  const total = products.length;
+  const all = products.map((x) => suggest(x));
+  const out = all.filter((x) => x.status === "out").length;
+  const below = all.filter((x) => x.status === "below").length;
   return (
     <>
-      <p className={styles.headline}>{total} products tracked. 1 is out of stock, 2 are running low.</p>
+      <p className={styles.headline}>
+        {products.length} products tracked. {out} out of stock, {below} below their threshold.
+      </p>
       <ul className={p.rows}>
         {products.slice(0, 4).map((x) => (
           <li key={x.id} className={p.row}>
@@ -158,7 +162,7 @@ function StockAnswer() {
               <div className={p.rowMeta}>{formatNumber(x.reserved)} reserved for customers</div>
             </div>
             <span className={p.rowValue}>
-              {formatNumber(x.onHand - x.reserved)} {x.unit} free
+              {formatNumber(Math.max(0, x.onHand - x.reserved), 2)} {x.unit} free
             </span>
           </li>
         ))}
@@ -241,12 +245,12 @@ function DeliveriesAnswer() {
 
 function ReorderAnswer() {
   const rows = products
-    .map((x) => suggest(x, { coverageDays: 14, busySeason: false }))
+    .map((x) => suggest(x))
     .filter((s) => s.quantity > 0)
     .sort((a, b) => a.rank - b.rank);
   return (
     <>
-      <p className={styles.headline}>{rows.length} products should be ordered to cover the next two weeks.</p>
+      <p className={styles.headline}>{rows.length} products are out of stock or below their threshold.</p>
       <ul className={p.rows}>
         {rows.map((s) => (
           <li key={s.product.id} className={p.row} style={{ gridTemplateColumns: "minmax(0,1fr) auto auto" }}>
@@ -256,7 +260,7 @@ function ReorderAnswer() {
             </div>
             <span className={`status status--${statusTone[s.status]}`}>{statusLabel[s.status]}</span>
             <span className={p.rowValue} style={{ minWidth: 70 }}>
-              {formatNumber(s.quantity, s.product.pack % 1 ? 1 : 0)} {s.product.unit}
+              {formatNumber(s.quantity)} {s.product.unit}
             </span>
           </li>
         ))}

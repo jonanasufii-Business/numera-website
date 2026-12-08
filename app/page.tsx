@@ -78,8 +78,8 @@ export default function HomePage() {
             title="Know what to order before you run out."
             lead={
               ai
-                ? "AI-powered suggestions from your sales, stock and reservations. Every number explains itself."
-                : "Suggestions from your sales, stock and reservations. Every number explains itself."
+                ? "AI-powered suggestions from your sales, stock, reservations and thresholds. Every number explains itself."
+                : "Suggestions from your sales, stock, reservations and thresholds. Every number explains itself."
             }
           />
           <DemoBoundary>

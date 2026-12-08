@@ -5,33 +5,36 @@
  * any customer database. Replace with approved screenshots/data when available.
  */
 
-export type Unit = "m²" | "boxes" | "bags" | "pcs";
+export type Unit = "m²" | "pcs" | "pak" | "bags";
+
+/** Sales windows offered by Smart ordering's "Sales analysis (days)" setting. */
+export type AnalysisDays = 30 | 60 | 90;
 
 export type Product = {
   id: string;
+  code: string;
   name: string;
   category: string;
+  variant?: string; // size · finish, as shown under the category in the app
   unit: Unit;
-  onHand: number;
+  onHand: number; // can be negative when stock was sold before being recorded
   reserved: number;
-  /** average units sold per day over the recent period */
-  dailySales: number;
-  /** supplier delivery time in days */
-  leadTime: number;
-  /** order multiple (e.g. m² per box, bags per pallet layer) */
-  pack: number;
-  packLabel?: string;
+  /** quantity sold in the last 30 / 60 / 90 days */
+  sold: Record<AnalysisDays, number>;
+  /** minimum available quantity before the product is flagged */
+  threshold: number;
   supplier: string;
   price: number; // EUR per unit
 };
 
 export const products: Product[] = [
-  { id: "p1", name: "Porcelain tile 60×60, Beige matt", category: "Floor tiles", unit: "m²", onHand: 40, reserved: 30, dailySales: 9, leadTime: 7, pack: 1.44, packLabel: "boxes", supplier: "Kerama Import", price: 18 },
-  { id: "p2", name: "Tile adhesive C2TE, 25 kg", category: "Adhesives", unit: "bags", onHand: 18, reserved: 10, dailySales: 4, leadTime: 3, pack: 10, supplier: "BuildChem", price: 9.5 },
-  { id: "p3", name: "Thermostatic shower mixer, chrome", category: "Sanitary", unit: "pcs", onHand: 0, reserved: 3, dailySales: 0.4, leadTime: 14, pack: 1, supplier: "AquaLine", price: 145 },
-  { id: "p4", name: "Wall tile 30×60, White gloss", category: "Wall tiles", unit: "m²", onHand: 220, reserved: 0, dailySales: 6, leadTime: 7, pack: 1.44, packLabel: "boxes", supplier: "Kerama Import", price: 14 },
-  { id: "p5", name: "Cement grout 5 kg, Grey", category: "Grout", unit: "bags", onHand: 600, reserved: 0, dailySales: 2, leadTime: 3, pack: 10, supplier: "BuildChem", price: 4.2 },
-  { id: "p6", name: "Wall-hung WC with soft-close seat", category: "Sanitary", unit: "pcs", onHand: 12, reserved: 4, dailySales: 0.5, leadTime: 10, pack: 1, supplier: "AquaLine", price: 210 },
+  { id: "p1", code: "537", name: "Stone Grey 120×60", category: "Tiles", variant: "120x60 · Mat", unit: "m²", onHand: 5.48, reserved: 14.24, sold: { 30: 151.2, 60: 268.8, 90: 372.6 }, threshold: 10, supplier: "Kerama Import", price: 22 },
+  { id: "p2", code: "104", name: "Tile adhesive C2TE 25 kg", category: "Tile Application Materials", unit: "pak", onHand: 18, reserved: 10, sold: { 30: 120, 60: 214, 90: 300 }, threshold: 15, supplier: "BuildChem", price: 9.5 },
+  { id: "p3", code: "376", name: "Thermostatic shower mixer", category: "Sanitary", unit: "pcs", onHand: 0, reserved: 3, sold: { 30: 12, 60: 21, 90: 27 }, threshold: 4, supplier: "AquaLine", price: 145 },
+  { id: "p4", code: "646", name: "Alba Beige 60×60", category: "Tiles", variant: "60x60 · Half Mat", unit: "m²", onHand: 40, reserved: 30, sold: { 30: 270, 60: 492, 90: 690 }, threshold: 20, supplier: "Kerama Import", price: 18 },
+  { id: "p5", code: "048", name: "Wall tile 30×60 White", category: "Tiles", variant: "30x60 · Glossy", unit: "m²", onHand: 220, reserved: 0, sold: { 30: 180, 60: 330, 90: 465 }, threshold: 20, supplier: "Kerama Import", price: 14 },
+  { id: "p6", code: "081", name: "Cement grout 5 kg Grey", category: "Tile Application Materials", unit: "pak", onHand: 600, reserved: 0, sold: { 30: 60, 60: 112, 90: 170 }, threshold: 20, supplier: "BuildChem", price: 4.2 },
+  { id: "p7", code: "212", name: "Wall-hung WC, soft-close", category: "Sanitary", unit: "pcs", onHand: 12, reserved: 4, sold: { 30: 15, 60: 26, 90: 40 }, threshold: 5, supplier: "AquaLine", price: 210 },
 ];
 
 export type Customer = {

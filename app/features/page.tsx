@@ -1,15 +1,5 @@
 import type { Metadata } from "next";
-import { AppFrame } from "@/components/product/AppFrame";
-import {
-  CustomerPreview,
-  DashboardPreview,
-  DeliveriesPreview,
-  FinancePreview,
-  InventoryPreview,
-  SalesPreview,
-  SmartOrderingPreview,
-  SupplierPreview,
-} from "@/components/product/ModulePreviews";
+import { APP_PREVIEWS } from "@/components/product/AppPreviews";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHeader } from "@/components/ui/PageHeader";
 import styles from "@/components/ui/pages.module.css";
@@ -35,7 +25,7 @@ const FEATURES: Feature[] = [
     id: "overview",
     title: "Business overview",
     lead: "Dashboards that show what's happening across the company today, and what needs your attention.",
-    Preview: DashboardPreview,
+    Preview: APP_PREVIEWS.dashboard,
     points: [
       ["Sales and payments", "See what was sold, invoiced and paid, today and this month."],
       ["Outstanding balances", "Know who owes you and what you owe, without adding it up yourself."],
@@ -46,7 +36,7 @@ const FEATURES: Feature[] = [
     id: "inventory",
     title: "Inventory",
     lead: "Products, prices and stock you can trust, in the units your business actually uses.",
-    Preview: InventoryPreview,
+    Preview: APP_PREVIEWS.inventory,
     points: [
       ["Pieces, square metres and conversions", "Sell by the m², store by the box, count by the piece. Numera converts between them."],
       ["Reserved and available stock", "See what's physically there and what's already promised to customers."],
@@ -58,7 +48,7 @@ const FEATURES: Feature[] = [
     id: "customers",
     title: "Customers",
     lead: "Every customer's full story in one place: what they asked for, received, paid and returned.",
-    Preview: CustomerPreview,
+    Preview: APP_PREVIEWS.customers,
     points: [
       ["Connected history", "Offers, reservations, deliveries, invoices, payments and returns in one timeline."],
       ["Balances and credits", "Outstanding amounts, advances and credits are always current."],
@@ -68,7 +58,7 @@ const FEATURES: Feature[] = [
     id: "suppliers",
     title: "Suppliers",
     lead: "Purchases, supplier invoices, payments and returns, so your obligations are never a surprise.",
-    Preview: SupplierPreview,
+    Preview: APP_PREVIEWS.suppliers,
     points: [
       ["Purchasing history", "What you bought, when, and at what price."],
       ["Supplier invoices and payments", "Record invoices and partial payments, and see what's still due."],
@@ -79,7 +69,7 @@ const FEATURES: Feature[] = [
     id: "sales",
     title: "Offers, pricing and invoicing",
     lead: "From the first quotation to the final invoice without retyping a line.",
-    Preview: SalesPreview,
+    Preview: APP_PREVIEWS.sales,
     points: [
       ["Professional offers", "Create quotations as clean PDFs with your products, prices and discounts."],
       ["Pricing rules and discounts", "Manage price lists, customer discounts and pricing rules in one place."],
@@ -91,7 +81,7 @@ const FEATURES: Feature[] = [
     id: "deliveries",
     title: "Deliveries and dispatch notes",
     lead: "Plan the day's deliveries and let delivered goods update stock and the customer's record.",
-    Preview: DeliveriesPreview,
+    Preview: APP_PREVIEWS.deliveries,
     points: [
       ["Delivery plans", "Organise what goes out, to whom and when."],
       ["Dispatch documents", "Print dispatch notes for drivers and customers."],
@@ -102,7 +92,7 @@ const FEATURES: Feature[] = [
     id: "finance",
     title: "Payments, expenses and reports",
     lead: "Where the money is, where it's going, and what's still outstanding.",
-    Preview: FinancePreview,
+    Preview: APP_PREVIEWS.finance,
     points: [
       ["Customer and supplier payments", "Record full and partial payments and credits against the right documents."],
       ["Expenses and workforce", "Operational expenses, employee records, salaries, recurring salaries and worker tasks."],
@@ -116,10 +106,10 @@ const FEATURES: Feature[] = [
     lead: siteConfig.smartOrderingIsAI
       ? "AI-powered purchasing recommendations that show what's missing, what to order and how much."
       : "Data-driven purchasing suggestions that show what's missing, what to order and how much.",
-    Preview: SmartOrderingPreview,
+    Preview: APP_PREVIEWS["smart-ordering"],
     points: [
-      ["Built on your own data", "Uses historical sales, current stock and reservations."],
-      ["Your planning rules", "Set delivery times and how many days of stock you want to keep."],
+      ["Built on your own data", "Uses recent sales, current stock and reservations to find what's missing."],
+      ["Your planning rules", "Choose the sales period to analyse, how many days the order should cover, and a minimum threshold per product."],
       ["Explained, not dictated", "Each suggestion shows how it was calculated. You decide what to order."],
     ],
   },
@@ -159,9 +149,9 @@ export default function FeaturesPage() {
                   ))}
                 </div>
               </div>
-              <AppFrame title={f.title}>
+              <div style={{ minWidth: 0 }}>
                 <f.Preview />
-              </AppFrame>
+              </div>
             </section>
           ))}
         </div>
