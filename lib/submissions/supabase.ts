@@ -92,6 +92,7 @@ export async function saveToSupabase(
     country: str("country"),
     payload: data,
     logo_path: logoPath,
+    source: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://numera-business.com").hostname,
   };
 
   const res = await call(`${base}/rest/v1/${TABLE}`, {

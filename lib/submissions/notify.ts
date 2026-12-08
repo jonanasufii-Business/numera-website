@@ -8,7 +8,7 @@ import type { SubmissionKind } from "./schema";
  *
  *   RESEND_API_KEY  server-only API key
  *   NOTIFY_EMAIL    who receives notifications (comma-separated for several)
- *   NOTIFY_FROM     sender. Until numera.com is verified in Resend, keep the
+ *   NOTIFY_FROM     sender. Until numera-business.com is verified in Resend, keep the
  *                   default "Numera website <onboarding@resend.dev>", which
  *                   can only deliver to the Resend account owner's address.
  */
@@ -81,7 +81,7 @@ export async function notifyByEmail(opts: {
 
   const html = `<!doctype html><html><body style="margin:0;background:#f8f6f1;font-family:Arial,Helvetica,sans-serif;font-size:15px">
 <div style="max-width:600px;margin:0 auto;padding:32px 24px">
-<p style="margin:0 0 4px;color:#6b665c">numera.com</p>
+<p style="margin:0 0 4px;color:#6b665c">numera-business.com</p>
 <h1 style="margin:0 0 20px;font-size:22px;color:#1d1d1b">${esc(TITLES[kind])}</h1>
 <div style="background:#ffffff;border:1px solid #e8ddcc;border-radius:12px;padding:16px 20px">
 <table style="border-collapse:collapse;width:100%">${rows}</table>

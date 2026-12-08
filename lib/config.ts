@@ -10,13 +10,13 @@ function trimSlash(url: string) {
 
 export const siteConfig = {
   name: "Numera",
-  siteUrl: trimSlash(process.env.NEXT_PUBLIC_SITE_URL || "https://numera.com"),
-  appUrl: trimSlash(process.env.NEXT_PUBLIC_APP_URL || "https://app.numera.com"),
+  siteUrl: trimSlash(process.env.NEXT_PUBLIC_SITE_URL || "https://numera-business.com"),
+  appUrl: trimSlash(process.env.NEXT_PUBLIC_APP_URL || "https://app.numera-business.com"),
   siteEnv: process.env.NEXT_PUBLIC_SITE_ENV || "development",
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@numera.com",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@numera-business.com",
   analytics: {
     provider: process.env.NEXT_PUBLIC_ANALYTICS_PROVIDER || "",
-    domain: process.env.NEXT_PUBLIC_ANALYTICS_DOMAIN || "numera.com",
+    domain: process.env.NEXT_PUBLIC_ANALYTICS_DOMAIN || "numera-business.com",
   },
   /**
    * Keep false until it is confirmed that the deployed Smart Ordering

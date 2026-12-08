@@ -21,12 +21,12 @@ create table if not exists public.website_submissions (
   country       text check (char_length(country) <= 60),
   payload       jsonb not null default '{}'::jsonb,
   logo_path     text check (char_length(logo_path) <= 300),
-  source        text not null default 'numera.com',
+  source        text not null default 'numera-business.com',
   notes         text
 );
 
 comment on table public.website_submissions is
-  'Forms from numera.com. Status workflow: new → contacted / in-review → approved / rejected / archived.';
+  'Forms from numera-business.com. Status workflow: new → contacted / in-review → approved / rejected / archived.';
 
 create index if not exists website_submissions_created_idx on public.website_submissions (created_at desc);
 create index if not exists website_submissions_kind_status_idx on public.website_submissions (kind, status);

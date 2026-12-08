@@ -1,8 +1,8 @@
-# numera.com — marketing website
+# numera-business.com — marketing website
 
 The official public website for **Numera**. It introduces the product, demonstrates it with interactive illustrative previews, and collects demo requests and company applications.
 
-This project is **independent** of the Numera application (`app.numera.com`) and admin dashboard (`admin.numera.com`). It never reads or writes business records, has no database of its own, and never handles application authentication.
+This project is **independent** of the Numera application (`app.numera-business.com`) and admin dashboard (`admin.numera-business.com`). It never reads or writes business records, has no database of its own, and never handles application authentication.
 
 ---
 
@@ -78,10 +78,10 @@ See `.env.example`. Summary:
 
 | Variable | Scope | Purpose |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | public | Canonical URL (`https://numera.com`) |
-| `NEXT_PUBLIC_APP_URL` | public | "Log in" target (`https://app.numera.com`) |
+| `NEXT_PUBLIC_SITE_URL` | public | Canonical URL (`https://numera-business.com`) |
+| `NEXT_PUBLIC_APP_URL` | public | "Log in" target (`https://app.numera-business.com`) |
 | `NEXT_PUBLIC_SITE_ENV` | public | `production` enables indexing; anything else = `noindex` + `Disallow: /` |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | public | Address shown on the site (placeholder `hello@numera.com`) |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | public | Address shown on the site (placeholder `hello@numera-business.com`) |
 | `NEXT_PUBLIC_ANALYTICS_PROVIDER` | public | `plausible` or empty (off) |
 | `NEXT_PUBLIC_SMART_ORDERING_IS_AI` | public | `true` switches Smart Ordering copy to "AI-powered". **Only enable once confirmed.** |
 | `NUMERA_SUBMISSIONS_API_URL` | server | Base URL of the secure submission API from the app backend |
@@ -96,7 +96,7 @@ See `.env.example`. Summary:
 
 | Setting present | Destination |
 | --- | --- |
-| `NUMERA_SUBMISSIONS_API_URL` | The application backend's API (future: applications appear in admin.numera.com) |
+| `NUMERA_SUBMISSIONS_API_URL` | The application backend's API (future: applications appear in admin.numera-business.com) |
 | `NUMERA_SUPABASE_URL` + `NUMERA_SUPABASE_KEY` | The website's own Supabase table `website_submissions` (current setup) |
 | `NUMERA_FORMS_MODE=mock` (non-production only) | Nothing is stored; the form shows a "preview only" notice |
 
@@ -136,7 +136,7 @@ The site is a standard Next.js app with three server routes. Recommended: **Verc
 1. Import the repository. Framework: Next.js (auto-detected).
 2. Set environment variables for **Production**: `NEXT_PUBLIC_SITE_ENV=production`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_CONTACT_EMAIL`, `NUMERA_SUBMISSIONS_API_URL`, `NUMERA_SUBMISSIONS_API_KEY`.
 3. For **Preview** deployments, leave `NEXT_PUBLIC_SITE_ENV` unset (keeps them out of search engines) and set `NUMERA_FORMS_MODE=mock` or point to a staging API.
-4. Add domains `numera.com` and `www.numera.com` (redirect `www` → apex).
+4. Add domains `numera-business.com` and `www.numera-business.com` (redirect `www` → apex).
 
 ### Any Node host / Docker
 ```bash
@@ -146,9 +146,9 @@ PORT=3000 npm start
 Put it behind HTTPS (nginx, Caddy or a load balancer) and forward `X-Forwarded-For` so rate limiting sees real IPs.
 
 ### DNS
-- `numera.com` → this website
-- `app.numera.com` → existing application (unchanged)
-- `admin.numera.com` → admin dashboard (unchanged)
+- `numera-business.com` → this website
+- `app.numera-business.com` → existing application (unchanged)
+- `admin.numera-business.com` → admin dashboard (unchanged)
 
 ### Before going live
 - [ ] Replace legal placeholders (`/privacy`, `/terms`) with approved text

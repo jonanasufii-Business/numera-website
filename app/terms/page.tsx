@@ -13,7 +13,7 @@ export default function TermsPage() {
     <LegalPage title="Terms of use">
       <p>The headings below outline what the final terms are expected to cover. Wording to be provided by legal counsel.</p>
       <h2>About these terms</h2>
-      <p>[Scope: use of the numera.com marketing website. The Numera application is covered by separate customer terms.]</p>
+      <p>[Scope: use of the numera-business.com marketing website. The Numera application is covered by separate customer terms.]</p>
       <h2>Website content</h2>
       <p>
         [Product previews on this website use illustrative data and are provided for information only. Features and

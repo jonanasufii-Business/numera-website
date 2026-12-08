@@ -15,7 +15,7 @@ import { saveToSupabase, supabaseConfigured, supabaseProjectRef } from "./supaba
  * (lib/submissions/notify.ts). The site never talks to the Numera
  * application's own database.
  *
- *   NUMERA_SUBMISSIONS_API_URL  e.g. https://app.numera.com/api/public
+ *   NUMERA_SUBMISSIONS_API_URL  e.g. https://app.numera-business.com/api/public
  *   NUMERA_SUBMISSIONS_API_KEY  server-to-server credential (never NEXT_PUBLIC)
  *
  * Endpoints expected (adjust ENDPOINTS once the contract is final):
