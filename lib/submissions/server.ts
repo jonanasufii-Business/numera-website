@@ -1,13 +1,19 @@
 import "server-only";
 
+import { notifyByEmail } from "./notify";
 import type { SubmissionKind, SubmissionResult } from "./schema";
+import { saveToSupabase, supabaseConfigured, supabaseProjectRef } from "./supabase";
 
 /**
- * Server-side integration layer.
+ * Server-side integration layer. Destinations, in order of priority:
  *
- * The marketing site never stores applications itself and never talks to the
- * application's database. It forwards validated submissions to the secure
- * submission API that the application backend team provides.
+ *   1. "live"     the application backend's submission API (when provided)
+ *   2. "supabase" the website's own insert-only Supabase table (lib/submissions/supabase.ts)
+ *   3. "mock"     development only: nothing is stored or sent
+ *
+ * After a real save, an email notification is sent if Resend is configured
+ * (lib/submissions/notify.ts). The site never talks to the Numera
+ * application's own database.
  *
  *   NUMERA_SUBMISSIONS_API_URL  e.g. https://app.numera.com/api/public
  *   NUMERA_SUBMISSIONS_API_KEY  server-to-server credential (never NEXT_PUBLIC)
@@ -27,8 +33,9 @@ const ENDPOINTS: Record<SubmissionKind, string> = {
 
 const TIMEOUT_MS = 10_000;
 
-function mode(): "live" | "mock" | "unconfigured" {
+function mode(): "live" | "supabase" | "mock" | "unconfigured" {
   if (process.env.NUMERA_SUBMISSIONS_API_URL) return "live";
+  if (supabaseConfigured()) return "supabase";
   const isProductionSite = process.env.NEXT_PUBLIC_SITE_ENV === "production";
   // Production never fakes success.
   if (!isProductionSite && process.env.NUMERA_FORMS_MODE === "mock") return "mock";
@@ -51,8 +58,26 @@ export async function forwardSubmission(
   }
 
   if (m === "unconfigured") {
-    console.error(`[forms] ${kind} rejected: NUMERA_SUBMISSIONS_API_URL is not configured`);
+    console.error(`[forms] ${kind} rejected: no destination configured (Supabase or submission API)`);
     return { status: "unavailable" };
+  }
+
+  if (m === "supabase") {
+    try {
+      const saved = await saveToSupabase(kind, data, logo);
+      const ref = supabaseProjectRef();
+      await notifyByEmail({
+        kind,
+        data,
+        id: saved.id,
+        logoPath: saved.logoPath,
+        dashboardUrl: ref ? `https://supabase.com/dashboard/project/${ref}/editor` : null,
+      });
+      return { status: "submitted", reference: saved.id.slice(0, 8).toUpperCase() };
+    } catch (err) {
+      console.error(`[forms] ${kind} could not be saved`, err instanceof Error ? err.message : err);
+      return { status: "unavailable" };
+    }
   }
 
   const base = process.env.NUMERA_SUBMISSIONS_API_URL!.replace(/\/+$/, "");
@@ -80,6 +105,7 @@ export async function forwardSubmission(
       return res.status >= 500 || res.status === 404 ? { status: "unavailable" } : { status: "error" };
     }
     const json = (await res.json().catch(() => ({}))) as { reference?: string };
+    await notifyByEmail({ kind, data, id: json.reference });
     return { status: "submitted", reference: json.reference };
   } catch (err) {
     console.error(`[forms] ${kind} upstream request failed`, err instanceof Error ? err.message : err);

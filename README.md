@@ -92,6 +92,18 @@ See `.env.example`. Summary:
 
 ---
 
+## Where form submissions go
+
+| Setting present | Destination |
+| --- | --- |
+| `NUMERA_SUBMISSIONS_API_URL` | The application backend's API (future: applications appear in admin.numera.com) |
+| `NUMERA_SUPABASE_URL` + `NUMERA_SUPABASE_KEY` | The website's own Supabase table `website_submissions` (current setup) |
+| `NUMERA_FORMS_MODE=mock` (non-production only) | Nothing is stored; the form shows a "preview only" notice |
+
+With `RESEND_API_KEY` + `NOTIFY_EMAIL` set, an email notification is also sent after each saved submission (reply goes straight to the visitor).
+
+**Supabase** (project `numera-website`, ref `suopttbxljotiruincwa`): run `supabase/schema.sql` once in the SQL editor. The website uses the public anon/publishable key, which row-level security limits to inserting rows and uploading logos into the private `application-logos` bucket. It cannot read anything back. View and manage submissions in **Table Editor → website_submissions**; update `status` (`new → contacted / in-review → approved / rejected / archived`) and `notes` there. Logos are under **Storage → application-logos**, in a folder named after the submission id.
+
 ## Form submissions: integration layer
 
 ```
