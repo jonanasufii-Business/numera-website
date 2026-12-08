@@ -121,6 +121,12 @@ video {
   max-width: 100%;
 }
 
+/* Keep proportions when an image is narrowed to fit (e.g. on phones). */
+img,
+video {
+  height: auto;
+}
+
 h1,
 h2,
 h3,
