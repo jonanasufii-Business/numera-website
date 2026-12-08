@@ -1,0 +1,269 @@
+.wrap {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.toggle {
+  justify-self: start;
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+}
+
+.toggle button {
+  border: 0;
+  background: none;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 7px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.toggle button[aria-pressed="true"] {
+  background: var(--charcoal);
+  color: var(--ivory);
+}
+
+.stage {
+  position: relative;
+  height: 440px;
+  border-radius: var(--radius-frame);
+  background:
+    radial-gradient(circle at 1px 1px, rgba(29, 29, 27, 0.09) 1px, transparent 0) 0 0 / 22px 22px,
+    var(--ivory);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+/* ---- The Numera window that appears when synced ---- */
+.frame {
+  position: absolute;
+  inset: 5% 3% 5% 3%;
+  border-radius: 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 60px -36px rgba(74, 55, 30, 0.45);
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 600ms var(--ease),
+    transform 700ms var(--ease);
+}
+
+.frameBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: 0.9375rem;
+}
+
+.links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.links path {
+  fill: none;
+  stroke: var(--champagne);
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.5;
+}
+
+.links {
+  opacity: 0;
+  transition: opacity 700ms var(--ease);
+}
+
+.stage[data-synced="true"] .links {
+  opacity: 1;
+  transition-delay: 700ms;
+}
+
+/* ---- Cards ---- */
+.cards {
+  list-style: none;
+  position: absolute;
+  inset: 0;
+}
+
+.card {
+  --x: 50%;
+  --y: 50%;
+  --r: 0deg;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: min(28%, 260px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fffdf8;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 12px 24px -14px rgba(29, 29, 27, 0.35);
+  transform: translate(-50%, -50%) rotate(var(--r));
+  transition:
+    left 900ms var(--ease),
+    top 900ms var(--ease),
+    transform 900ms var(--ease),
+    box-shadow 600ms var(--ease),
+    border-color 600ms var(--ease),
+    background-color 600ms var(--ease);
+  transition-delay: calc(var(--i) * 70ms);
+}
+
+/* Scattered positions (centres) */
+.card:nth-child(1) { --x: 17%; --y: 22%; --r: -8deg; }
+.card:nth-child(2) { --x: 52%; --y: 14%; --r: 5deg; }
+.card:nth-child(3) { --x: 83%; --y: 28%; --r: -4deg; }
+.card:nth-child(4) { --x: 24%; --y: 70%; --r: 7deg; }
+.card:nth-child(5) { --x: 58%; --y: 84%; --r: -6deg; }
+.card:nth-child(6) { --x: 85%; --y: 64%; --r: 9deg; }
+
+/* Synced grid inside the Numera window */
+.stage[data-synced="true"] .card { --r: 0deg; }
+.stage[data-synced="true"] .card:nth-child(1) { --x: 18%; --y: 42%; }
+.stage[data-synced="true"] .card:nth-child(2) { --x: 50%; --y: 42%; }
+.stage[data-synced="true"] .card:nth-child(3) { --x: 82%; --y: 42%; }
+.stage[data-synced="true"] .card:nth-child(4) { --x: 18%; --y: 74%; }
+.stage[data-synced="true"] .card:nth-child(5) { --x: 50%; --y: 74%; }
+.stage[data-synced="true"] .card:nth-child(6) { --x: 82%; --y: 74%; }
+
+.stage[data-synced="true"] .card {
+  background: var(--paper);
+  border-color: var(--champagne);
+  box-shadow: 0 1px 0 rgba(29, 29, 27, 0.04);
+}
+
+.stage[data-synced="true"] .frame {
+  opacity: 1;
+  transform: none;
+}
+
+
+
+.icon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--neutral-bg);
+  color: var(--text-2);
+  transition:
+    background-color 600ms var(--ease),
+    color 600ms var(--ease);
+}
+
+.stage[data-synced="true"] .icon {
+  background: var(--sand);
+  color: var(--bronze-deep);
+}
+
+.label {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+  font-size: var(--fs-small);
+  font-weight: 560;
+  line-height: 1.25;
+}
+
+.before,
+.after {
+  grid-area: 1 / 1;
+  transition: opacity 400ms var(--ease);
+}
+
+.before {
+  color: var(--text-2);
+}
+
+.after {
+  opacity: 0;
+  font-weight: 600;
+}
+
+.stage[data-synced="true"] .before {
+  opacity: 0;
+}
+
+.stage[data-synced="true"] .after {
+  opacity: 1;
+}
+
+.check {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ok-bg);
+  color: var(--ok);
+  opacity: 0;
+  transform: scale(0.5);
+  transition:
+    opacity 400ms var(--ease),
+    transform 400ms var(--ease);
+  transition-delay: calc(500ms + var(--i) * 70ms);
+}
+
+.stage[data-synced="true"] .check {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Phones: 2 × 3 grid ---- */
+@media (max-width: 680px) {
+  .stage {
+    height: 500px;
+  }
+
+  .links {
+    display: none;
+  }
+
+  .card {
+    width: 44%;
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .check {
+    display: none;
+  }
+
+  .card:nth-child(1) { --x: 30%; --y: 14%; --r: -7deg; }
+  .card:nth-child(2) { --x: 70%; --y: 24%; --r: 6deg; }
+  .card:nth-child(3) { --x: 32%; --y: 44%; --r: 5deg; }
+  .card:nth-child(4) { --x: 70%; --y: 54%; --r: -8deg; }
+  .card:nth-child(5) { --x: 28%; --y: 78%; --r: -4deg; }
+  .card:nth-child(6) { --x: 70%; --y: 87%; --r: 7deg; }
+
+  .stage[data-synced="true"] .card:nth-child(1) { --x: 27%; --y: 30%; }
+  .stage[data-synced="true"] .card:nth-child(2) { --x: 73%; --y: 30%; }
+  .stage[data-synced="true"] .card:nth-child(3) { --x: 27%; --y: 54%; }
+  .stage[data-synced="true"] .card:nth-child(4) { --x: 73%; --y: 54%; }
+  .stage[data-synced="true"] .card:nth-child(5) { --x: 27%; --y: 78%; }
+  .stage[data-synced="true"] .card:nth-child(6) { --x: 73%; --y: 78%; }
+}

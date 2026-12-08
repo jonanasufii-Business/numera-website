@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { AppFrame } from "@/components/product/AppFrame";
 import {
   CustomerPreview,
@@ -14,6 +14,7 @@ import {
 } from "@/components/product/ModulePreviews";
 import { track } from "@/lib/analytics";
 import { withViewTransition } from "@/lib/hooks";
+import { MODULE_ICONS, OPEN_MODULE_EVENT } from "@/lib/module-icons";
 import styles from "./ModuleExplorer.module.css";
 
 const MODULES = [
@@ -102,12 +103,24 @@ export function ModuleExplorer() {
     select(next, true);
   };
 
+  // Opened from the icon strip under the hero
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const i = MODULES.findIndex((m) => m.id === (e as CustomEvent<string>).detail);
+      if (i >= 0) setActive(i);
+    };
+    window.addEventListener(OPEN_MODULE_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_MODULE_EVENT, onOpen);
+  }, []);
+
   const Preview = mod.Preview;
 
   return (
     <div className={styles.explorer}>
       <div role="tablist" aria-label="Numera modules" aria-orientation="vertical" className={styles.list} onKeyDown={onKey}>
-        {MODULES.map((m, i) => (
+        {MODULES.map((m, i) => {
+          const Icon = MODULE_ICONS[m.id];
+          return (
           <button
             key={m.id}
             ref={(el) => {
@@ -121,10 +134,14 @@ export function ModuleExplorer() {
             className={styles.tab}
             onClick={() => select(i)}
           >
-            <span className={styles.tabName}>{m.name}</span>
-            <span className={styles.tabShort}>{m.short}</span>
+            <Icon className={styles.tabIcon} size={20} strokeWidth={1.7} aria-hidden="true" />
+            <span className={styles.tabText}>
+              <span className={styles.tabName}>{m.name}</span>
+              <span className={styles.tabShort}>{m.short}</span>
+            </span>
           </button>
-        ))}
+          );
+        })}
       </div>
 
       <div id="module-panel" role="tabpanel" aria-labelledby={`tab-${mod.id}`} className={styles.panel}>

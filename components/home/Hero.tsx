@@ -14,8 +14,7 @@ export function Hero() {
             Your entire business. In&nbsp;sync.
           </h1>
           <p className={`lead ${styles.lead}`}>
-            Manage inventory, sales, deliveries and money in one connected platform. Less manual work. More
-            clarity. Better decisions.
+            Inventory, sales, deliveries and money in one connected platform.
           </p>
           <div className="btn-row">
             <Link href="/demo" className="btn">
