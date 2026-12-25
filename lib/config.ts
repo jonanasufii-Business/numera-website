@@ -29,8 +29,6 @@ export const siteConfig = {
 
 export const isProductionSite = siteConfig.siteEnv === "production";
 
-/** "Log in" goes straight to the existing application. */
-export const loginUrl = siteConfig.appUrl;
 
 /**
  * Entry to the live demo. A redirect to another site, so link to it with a

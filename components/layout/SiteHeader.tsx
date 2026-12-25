@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { liveDemoPath, loginUrl } from "@/lib/config";
+import { liveDemoPath } from "@/lib/config";
 import { t } from "@/lib/i18n";
 import { mainNav } from "@/lib/site";
 import { Logo } from "./Logo";
@@ -60,9 +60,6 @@ export function SiteHeader() {
         </nav>
 
         <div className={styles.actions}>
-          <a href={loginUrl} className={styles.login}>
-            {t.nav.login}
-          </a>
           <a href={liveDemoPath} className="btn btn--small">
             {t.nav.liveDemo}
           </a>
@@ -100,9 +97,6 @@ export function SiteHeader() {
           <Link href="/walkthrough" className="btn btn--secondary" onClick={() => setOpen(false)}>
             {t.nav.bookWalkthrough}
           </Link>
-          <a href={loginUrl} className="btn btn--secondary">
-            {t.nav.login}
-          </a>
         </div>
       </div>
     </header>

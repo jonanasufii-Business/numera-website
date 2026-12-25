@@ -6,7 +6,6 @@ export const en = {
     howItWorks: "How it works",
     about: "About",
     contact: "Contact",
-    login: "Log in",
     liveDemo: "Try the live demo",
     bookWalkthrough: "Book a walkthrough",
     menu: "Menu",

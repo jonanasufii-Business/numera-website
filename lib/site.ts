@@ -1,4 +1,4 @@
-import { liveDemoPath, loginUrl } from "./config";
+import { liveDemoPath } from "./config";
 import { t } from "./i18n";
 
 export const mainNav = [
@@ -32,7 +32,6 @@ export const footerNav = [
       { href: liveDemoPath, label: t.cta.liveDemo, external: true },
       { href: "/walkthrough", label: t.cta.bookWalkthrough },
       { href: "/apply", label: t.cta.apply },
-      { href: loginUrl, label: t.nav.login, external: true },
     ],
   },
   {
