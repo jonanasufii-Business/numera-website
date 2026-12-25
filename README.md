@@ -78,7 +78,6 @@ See `.env.example`. Summary:
 
 | Variable | Scope | Purpose |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | public | Canonical URL (`https://numera-business.com`) |
 | `NEXT_PUBLIC_APP_URL` | public | Address of the Numera application, not linked from the site at the moment (`https://app.numera-business.com`) |
 | `NEXT_PUBLIC_DEMO_URL` | public | Live demo that `/demo` redirects to (`https://demo.numera-business.com`). The "book a walkthrough" form is at `/walkthrough` |
 | `NEXT_PUBLIC_SITE_ENV` | public | `production` enables indexing; anything else = `noindex` + `Disallow: /` |
@@ -168,7 +167,7 @@ The site is in English, with one landing page each in Albanian (`/sq`) and Maced
 
 ## Search engines
 
-Every page sets its title, description, canonical and social tags through `pageMetadata` (`lib/seo.ts`). When you add a page, also list it in `sitemapPages` (`lib/site.ts`), and change its `updated` date when its content changes.
+The main address is `https://www.numera-business.com` (`siteUrl` in `lib/config.ts`); the version without www redirects to it. Every page sets its title, description, canonical and social tags through `pageMetadata` (`lib/seo.ts`). When you add a page, also list it in `sitemapPages` (`lib/site.ts`), and change its `updated` date when its content changes.
 
 ---
 

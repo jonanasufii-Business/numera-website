@@ -10,7 +10,12 @@ function trimSlash(url: string) {
 
 export const siteConfig = {
   name: "Numera",
-  siteUrl: trimSlash(process.env.NEXT_PUBLIC_SITE_URL || "https://numera-business.com"),
+  /**
+   * Must be the address that answers without redirecting: numera-business.com redirects to www in
+   * Vercel. Canonicals and the sitemap use it, and a canonical that redirects keeps pages out of Google.
+   * If the main domain is changed in Vercel, change it here too.
+   */
+  siteUrl: "https://www.numera-business.com",
   appUrl: trimSlash(process.env.NEXT_PUBLIC_APP_URL || "https://app.numera-business.com"),
   /** Public live demo. /demo redirects here (see next.config.ts). */
   demoUrl: trimSlash(process.env.NEXT_PUBLIC_DEMO_URL || "https://demo.numera-business.com"),
