@@ -10,7 +10,7 @@ import { breadcrumbs, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Why Numera: business software you can try first",
   description:
-    "What makes Numera different: a live demo with no sign-up, documents in Albanian, Macedonian and English, deposits, part deliveries and payment reminders.",
+    "What makes Numera different: changed to fit your business, a live demo with no sign-up, documents in three languages, deposits and part deliveries.",
   path: "/why-numera",
 });
 
