@@ -117,7 +117,7 @@ export default function PlatformPage() {
           </div>
           <ol className={styles.blocks} style={{ listStyle: "none" }}>
             <li className={styles.block} style={{ gridTemplateColumns: "1fr" }}>
-              <h3 className="heading-3">1. Apply or request a demo</h3>
+              <h3 className="heading-3">1. Apply or book a walkthrough</h3>
               <p className={styles.blockLead}>Tell us about your company and how you work today.</p>
             </li>
             <li className={styles.block} style={{ gridTemplateColumns: "1fr" }}>

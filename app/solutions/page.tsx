@@ -93,7 +93,7 @@ export default function SolutionsPage() {
         </div>
       </div>
 
-      <CtaBand title="Not sure if Numera fits? Tell us how you work." />
+      <CtaBand title={"Not sure if Numera fits? Try\u00a0it, or tell us how you work."} />
     </>
   );
 }

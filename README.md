@@ -80,6 +80,7 @@ See `.env.example`. Summary:
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | public | Canonical URL (`https://numera-business.com`) |
 | `NEXT_PUBLIC_APP_URL` | public | "Log in" target (`https://app.numera-business.com`) |
+| `NEXT_PUBLIC_DEMO_URL` | public | Live demo that `/demo` redirects to (`https://demo.numera-business.com`). The "book a walkthrough" form is at `/walkthrough` |
 | `NEXT_PUBLIC_SITE_ENV` | public | `production` enables indexing; anything else = `noindex` + `Disallow: /` |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | public | Address shown on the site (placeholder `hello@numera-business.com`) |
 | `NEXT_PUBLIC_ANALYTICS_PROVIDER` | public | `plausible` or empty (off) |

@@ -74,7 +74,7 @@ export function DemoRequestForm() {
       <Honeypot />
       <div className={styles.actions}>
         <button type="submit" className="btn" disabled={sending}>
-          {sending ? t.forms.sending : "Request a demo"}
+          {sending ? t.forms.sending : t.cta.bookWalkthrough}
         </button>
       </div>
     </form>

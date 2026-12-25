@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { liveDemoPath } from "@/lib/config";
 import { t } from "@/lib/i18n";
 import styles from "./home.module.css";
 
@@ -92,6 +93,21 @@ export function Audiences() {
   );
 }
 
+/** Follows the module explorer: from the preview to the full app. */
+export function LiveDemoCta() {
+  return (
+    <div className={styles.liveDemo}>
+      <div>
+        <h3>Now try the real thing.</h3>
+        <p>Open Numera with a made-up tile company inside. Create an invoice, plan a delivery, check a balance. No sign-up.</p>
+      </div>
+      <a href={liveDemoPath} className={`btn ${styles.liveDemoBtn}`}>
+        Open the live demo
+      </a>
+    </div>
+  );
+}
+
 export function ClosingCta() {
   return (
     <section className={`section ${styles.closing}`} aria-labelledby="closing-title">
@@ -100,15 +116,18 @@ export function ClosingCta() {
           Your business deserves a better way to work.
         </h2>
         <div className={styles.closingSide}>
-          <p className="lead">A short walkthrough with your own kind of products.</p>
+          <p className="lead">Look around on your own, or let us walk you through it.</p>
           <div className="btn-row">
-            <Link href="/demo" className="btn">
-              {t.cta.requestDemo}
-            </Link>
-            <Link href="/apply" className="btn btn--secondary">
-              {t.cta.apply}
+            <a href={liveDemoPath} className="btn">
+              {t.cta.liveDemo}
+            </a>
+            <Link href="/walkthrough" className="btn btn--secondary">
+              {t.cta.bookWalkthrough}
             </Link>
           </div>
+          <p>
+            Ready to set up your company? <Link href="/apply">{t.cta.apply}</Link>.
+          </p>
         </div>
       </div>
     </section>

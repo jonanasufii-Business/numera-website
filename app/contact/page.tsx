@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { PageHeader } from "@/components/ui/PageHeader";
 import styles from "@/components/ui/pages.module.css";
-import { loginUrl, siteConfig } from "@/lib/config";
+import { liveDemoPath, loginUrl, siteConfig } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -25,7 +25,10 @@ export default function ContactPage() {
             <h2 className="heading-3">Looking for something else?</h2>
             <ul className={styles.list}>
               <li>
-                <Link href="/demo">Request a demo</Link> to see Numera.
+                <a href={liveDemoPath}>Try the live demo</a>, no sign-up needed.
+              </li>
+              <li>
+                <Link href="/walkthrough">Book a walkthrough</Link> with our team.
               </li>
               <li>
                 <Link href="/apply">Apply for access</Link> for your company.

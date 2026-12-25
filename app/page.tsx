@@ -2,7 +2,7 @@ import { Coins, FileDown, Languages } from "lucide-react";
 import type { Metadata } from "next";
 import { AskNumera } from "@/components/home/AskNumera";
 import { Hero } from "@/components/home/Hero";
-import { Audiences, ClosingCta, Origins } from "@/components/home/HomeSections";
+import { Audiences, ClosingCta, LiveDemoCta, Origins } from "@/components/home/HomeSections";
 import homeStyles from "@/components/home/home.module.css";
 import { LocalByDefault } from "@/components/home/LocalByDefault";
 import { ModuleExplorer } from "@/components/home/ModuleExplorer";
@@ -59,6 +59,7 @@ export default function HomePage() {
           <DemoBoundary>
             <ModuleExplorer />
           </DemoBoundary>
+          <LiveDemoCta />
         </div>
       </section>
 

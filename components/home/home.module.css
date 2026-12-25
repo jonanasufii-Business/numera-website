@@ -329,3 +329,48 @@
   height: 1.5px;
   background: var(--bronze);
 }
+
+/* ---- Live demo call to action ---- */
+.liveDemo {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+  margin-top: var(--space-7);
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  border-radius: var(--radius-frame);
+  background: var(--charcoal);
+  color: var(--ivory);
+}
+
+.liveDemo h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  font-weight: var(--display-weight);
+  letter-spacing: calc(var(--display-tracking) * 0.1);
+  color: var(--ivory);
+}
+
+.liveDemo p {
+  margin-top: var(--space-2);
+  max-width: 56ch;
+  color: var(--text-inverse-2);
+}
+
+.liveDemoBtn,
+.liveDemoBtn:hover {
+  --btn-bg: var(--ivory);
+  --btn-fg: var(--charcoal);
+  --btn-border: var(--ivory);
+}
+
+.liveDemoBtn:hover {
+  --btn-bg: var(--paper);
+}
+
+@media (min-width: 760px) {
+  .liveDemo {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-7);
+  }
+}

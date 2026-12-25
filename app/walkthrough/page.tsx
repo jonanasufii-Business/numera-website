@@ -3,14 +3,15 @@ import Link from "next/link";
 import { DemoRequestForm } from "@/components/forms/DemoRequestForm";
 import { PageHeader } from "@/components/ui/PageHeader";
 import styles from "@/components/ui/pages.module.css";
+import { liveDemoPath } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: "Request a demo",
+  title: "Book a walkthrough",
   description: "Book a short walkthrough of Numera with someone who understands product-based businesses.",
-  alternates: { canonical: "/demo" },
+  alternates: { canonical: "/walkthrough" },
 };
 
-export default function DemoPage() {
+export default function WalkthroughPage() {
   return (
     <>
       <PageHeader title="See Numera with your own eyes." lead="A short, personal walkthrough, shaped around the products you sell and the way you work." />
@@ -24,6 +25,9 @@ export default function DemoPage() {
               <li>We focus on your questions: stock, deliveries, balances or purchasing.</li>
               <li>No obligation and no account is created.</li>
             </ul>
+            <p>
+              Rather look around first? <a href={liveDemoPath}>Try the live demo</a>, no sign-up needed.
+            </p>
             <p>
               Ready to set up your company? <Link href="/apply">Apply for access</Link> instead.
             </p>

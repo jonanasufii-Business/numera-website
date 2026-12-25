@@ -1,4 +1,4 @@
-import { loginUrl } from "./config";
+import { liveDemoPath, loginUrl } from "./config";
 import { t } from "./i18n";
 
 export const mainNav = [
@@ -29,7 +29,8 @@ export const footerNav = [
   {
     title: t.footer.getStarted,
     links: [
-      { href: "/demo", label: t.cta.requestDemo },
+      { href: liveDemoPath, label: t.cta.liveDemo, external: true },
+      { href: "/walkthrough", label: t.cta.bookWalkthrough },
       { href: "/apply", label: t.cta.apply },
       { href: loginUrl, label: t.nav.login, external: true },
     ],
@@ -50,7 +51,7 @@ export const sitemapPages = [
   { path: "/features", priority: 0.9 },
   { path: "/solutions", priority: 0.8 },
   { path: "/about", priority: 0.7 },
-  { path: "/demo", priority: 0.8 },
+  { path: "/walkthrough", priority: 0.8 },
   { path: "/apply", priority: 0.8 },
   { path: "/contact", priority: 0.6 },
 ];

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { siteConfig } from "./lib/config";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -11,6 +12,10 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"] },
+  async redirects() {
+    // Temporary on purpose: browsers cache permanent redirects, and the demo address may change.
+    return [{ source: "/demo", destination: `${siteConfig.demoUrl}/?lang=en`, permanent: false }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

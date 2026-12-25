@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ApplicationForm } from "@/components/forms/ApplicationForm";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { liveDemoPath } from "@/lib/config";
 import styles from "@/components/ui/pages.module.css";
 
 export const metadata: Metadata = {
@@ -27,7 +28,8 @@ export default function ApplyPage() {
               <li>Once approved, your company is activated and your team can sign in.</li>
             </ul>
             <p>
-              Just want to look first? <Link href="/demo">Request a demo</Link>.
+              Just want to look first? <a href={liveDemoPath}>Try the live demo</a> or{" "}
+              <Link href="/walkthrough">book a walkthrough</Link>.
             </p>
           </div>
           <div className={styles.formCard}>
