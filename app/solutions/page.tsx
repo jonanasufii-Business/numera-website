@@ -26,9 +26,9 @@ const SOLUTIONS: Solution[] = [
     id: "construction-materials",
     more: { href: "/solutions/construction-materials", label: "Software for tile and building material stores" },
     title: "Construction materials, tiles and sanitary",
-    lead: "Where Numera started. Products sold in m², boxes, bags and pieces; projects that run for weeks; deliveries that rarely happen in one go.",
+    lead: "Where Numera started. Products sold in m², packs and pieces; projects that run for weeks; deliveries that rarely happen in one go.",
     points: [
-      "Square metres, boxes and pieces on the same product",
+      "Tiles bought by the piece and stocked in m², converted for you",
       "Reservations with advance payments for building projects",
       "Partial deliveries and orders waiting for the next shipment",
       "Contractor accounts with running balances",

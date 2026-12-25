@@ -546,7 +546,7 @@ export function AppDeliveries() {
           <ul className={ui.list} style={{ padding: "4px 10px", flex: 1 }}>
             {[
               ["Load DLV-0142 · Vardar Build", "Driver: Besnik"],
-              ["Collect return, 4 boxes", "Warehouse: Marko"],
+              ["Collect return, 16 pieces", "Warehouse: Marko"],
             ].map(([task, who]) => (
               <li key={task} style={{ justifyContent: "flex-start" }}>
                 <span className={ui.check} />

@@ -48,7 +48,7 @@ export default function AboutPage() {
               purchasing and inventory stay linked.
             </p>
             <p>
-              Every feature exists because the business needed it: selling by the square metre and storing by the box,
+              Every feature exists because the business needed it: buying tiles by the piece and selling them by the square metre,
               reservations with advance payments, partial deliveries, returns that update both stock and balances.
             </p>
             <h2>Where it&apos;s going</h2>

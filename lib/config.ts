@@ -40,3 +40,6 @@ export const isProductionSite = siteConfig.siteEnv === "production";
  * plain <a>: next/link would try to prefetch it.
  */
 export const liveDemoPath = "/demo";
+
+/** The demo opened in Albanian or Macedonian. The app calls Albanian "al". */
+export const liveDemoUrl = { sq: `${siteConfig.demoUrl}/?lang=al`, mk: `${siteConfig.demoUrl}/?lang=mk` } as const;

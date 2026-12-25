@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { landing } from "@/content/landing";
-import { liveDemoPath } from "@/lib/config";
+import { liveDemoUrl } from "@/lib/config";
 import { PageHeader } from "./PageHeader";
+import { Advantages } from "./Advantages";
 import styles from "./pages.module.css";
 
 /** Landing page in Albanian or Macedonian. `lang` is set here because the shared layout is English. */
@@ -9,7 +10,7 @@ export function LocaleLanding({ locale }: { locale: keyof typeof landing }) {
   const c = landing[locale];
   const actions = (
     <div className="btn-row">
-      <a href={liveDemoPath} className="btn">
+      <a href={liveDemoUrl[locale]} className="btn">
         {c.demo}
       </a>
       <Link href="/walkthrough" className="btn btn--secondary">
@@ -42,7 +43,18 @@ export function LocaleLanding({ locale }: { locale: keyof typeof landing }) {
         </div>
       </section>
 
-      <section className="section section--sand" aria-labelledby="audience-title">
+      <section className="section section--dark" aria-labelledby="why-title">
+        <div className="container">
+          <div className="section-head">
+            <h2 id="why-title" className="display-2">
+              {c.whyTitle}
+            </h2>
+          </div>
+          <Advantages items={c.why} />
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="audience-title">
         <div className={`container ${styles.split}`}>
           <div className={styles.aside}>
             <h2 id="audience-title" className="display-2">
@@ -58,7 +70,7 @@ export function LocaleLanding({ locale }: { locale: keyof typeof landing }) {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--sand">
         <div className={`container ${styles.split}`}>
           <div className="prose">
             <h2>{c.originTitle}</h2>
@@ -70,7 +82,7 @@ export function LocaleLanding({ locale }: { locale: keyof typeof landing }) {
         </div>
       </section>
 
-      <section className="section section--sand">
+      <section className="section">
         <div className={`container ${styles.ctaBand}`}>
           <h2>{c.closingTitle}</h2>
           <div className={styles.ctaActions}>

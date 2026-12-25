@@ -327,3 +327,39 @@
 .headerActions {
   margin-top: var(--space-6);
 }
+
+/* Colours are inherited so the list works on light and dark sections */
+.advantages {
+  list-style: none;
+  display: grid;
+  gap: var(--space-6) var(--space-7);
+}
+
+.advantages li {
+  border-top: 2px solid var(--champagne);
+  padding-top: var(--space-4);
+}
+
+.advantages h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.advantages p {
+  margin-top: var(--space-3);
+  opacity: 0.82;
+}
+
+@media (min-width: 720px) {
+  .advantages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .advantages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -88,7 +88,7 @@ export const todayActivity: Activity[] = [
   { time: "11:20", text: "Tile adhesive C2TE dropped below 2 days of stock", kind: "stock" },
   { time: "12:05", text: "Purchase invoice from Kerama Import recorded", kind: "purchase" },
   { time: "13:40", text: "Offer OF-0388 accepted by Arben Construction", kind: "sale" },
-  { time: "14:10", text: "Customer return: 2 boxes wall tile back to stock", kind: "stock" },
+  { time: "14:10", text: "Customer return: 8 pieces wall tile back to stock", kind: "stock" },
 ];
 
 /** Weekly sales for the last 8 weeks, EUR (illustrative). */

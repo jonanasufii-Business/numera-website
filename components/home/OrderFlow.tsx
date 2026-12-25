@@ -13,10 +13,10 @@ import styles from "./OrderFlow.module.css";
  * move together. All figures are invented for the demo.
  */
 
-const BOX = 1.44; // m² per box
+const PIECE = 0.36; // m² per 60×60 tile
 const PRICE = 18;
 
-type Unit = "m2" | "boxes";
+type Unit = "m2" | "pcs";
 type Ledger = { onHand: number; reserved: number; customer: [string, string]; cash: number; changed: Array<0 | 1 | 2> };
 type Stage = {
   id: string;
@@ -48,7 +48,7 @@ const STAGES: Stage[] = [
     id: "delivery",
     name: "Delivery",
     doc: "DN-0412",
-    summary: "Only 60 boxes fit on today's truck. The dispatch note takes them out of stock; the other 40 boxes stay reserved.",
+    summary: "Only 240 tiles fit on today's truck. The dispatch note takes them out of stock; the other 160 stay reserved.",
     ledger: { onHand: 417.6, reserved: 57.6, customer: ["Delivered", "86.4 of 144 m²"], cash: 600, changed: [0, 1] },
   },
   {
@@ -62,7 +62,7 @@ const STAGES: Stage[] = [
     id: "payment",
     name: "Payment",
     doc: "PAY-2290",
-    summary: "The customer pays the balance. Their account clears, and the remaining 40 boxes are still tracked for the next delivery.",
+    summary: "The customer pays the balance. Their account clears, and the remaining 160 tiles are still tracked for the next delivery.",
     ledger: { onHand: 417.6, reserved: 57.6, customer: ["Owes", eur(0)], cash: 1555.2, changed: [1, 2] },
   },
 ];
@@ -83,7 +83,7 @@ export function OrderFlow() {
   const qty = (m2: number) =>
     unit === "m2"
       ? `${new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(m2)} m²`
-      : `${Math.round(m2 / BOX)} boxes`;
+      : `${Math.round(m2 / PIECE)} pcs`;
 
   const l = stage.ledger;
   const available = l.onHand - l.reserved;
@@ -160,8 +160,8 @@ export function OrderFlow() {
               <button type="button" aria-pressed={unit === "m2"} onClick={() => setUnit("m2")}>
                 m²
               </button>
-              <button type="button" aria-pressed={unit === "boxes"} onClick={() => setUnit("boxes")}>
-                Boxes
+              <button type="button" aria-pressed={unit === "pcs"} onClick={() => setUnit("pcs")}>
+                Pieces
               </button>
             </div>
           </div>

@@ -24,7 +24,7 @@ const EVENTS: Ev[] = [
   { time: "11:45", kind: "Delivery", text: "DN-0413 loaded for Arben Construction", effect: { deliveries: 1 } },
   { time: "12:05", kind: "Purchase", text: "Purchase invoice from Kerama Import recorded" },
   { time: "13:40", kind: "Payment", text: "€2,400 advance on offer OF-0388", effect: { received: 2400, reservations: 1 } },
-  { time: "14:10", kind: "Stock", text: "Return: 2 boxes wall tile back in stock" },
+  { time: "14:10", kind: "Stock", text: "Return: 8 pieces wall tile back in stock" },
 ];
 
 const BASE = { received: 1260, deliveries: 0, reservations: 12, alerts: 1 };

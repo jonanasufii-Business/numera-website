@@ -23,6 +23,7 @@ export const en = {
     company: "Company",
     getStarted: "Get started",
     legal: "Legal",
+    whyNumera: "Why Numera",
     solutions: "Solutions",
     smartOrdering: "Smart Ordering",
     privacy: "Privacy policy",

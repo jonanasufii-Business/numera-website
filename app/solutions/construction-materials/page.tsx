@@ -12,14 +12,14 @@ const path = "/solutions/construction-materials";
 export const metadata = pageMetadata({
   title: "Tile and building materials software",
   description:
-    "Software for tile, sanitary and building material stores. Sell by the m², store by the box, reserve stock, split deliveries and track customer balances.",
+    "Software for tile, sanitary and building material stores. Stock in m² and pieces, reservations, split deliveries and customer balances.",
   path,
 });
 
 const TOPICS = [
   {
-    title: "Stock in square metres, boxes and pieces",
-    text: "Tiles are sold by the m², stored by the box and counted by the piece. Numera converts between the three on the same product, so the quantity on the offer, in the warehouse and on the invoice agree.",
+    title: "Stock in square metres, pieces and packs",
+    text: "Tiles go in m², mixers in pieces, adhesive in packs. When a supplier bills tiles by the piece, Numera converts them to m², so stock and purchase price stay right.",
   },
   {
     title: "Reservations for building projects",
@@ -40,7 +40,7 @@ const TOPICS = [
 ];
 
 const FAQ: Array<[string, string]> = [
-  ["Can one product be sold by the square metre and stored by the box?", "Yes. Numera converts between square metres, boxes and pieces on the same product."],
+  ["Can it convert pieces to square metres?", "Yes. Set how many m² one piece covers, and Numera converts when you record what a supplier delivered."],
   ["Can I bring in my existing product list?", "Yes. Existing data can be imported from spreadsheets instead of typed in again."],
   ["Which languages and currencies does it support?", "Albanian, Macedonian and English, with payments and balances in EUR and MKD."],
   ["Does it replace my accountant?", "No. Numera gives you operational and financial reports, not certified accounting or tax filings. You can export to Excel for your accountant."],

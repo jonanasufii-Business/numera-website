@@ -15,6 +15,7 @@ export const footerNav = [
     links: [
       { href: "/platform", label: t.nav.platform },
       { href: "/features", label: t.nav.features },
+      { href: "/why-numera", label: t.footer.whyNumera },
       { href: "/solutions", label: t.footer.solutions },
       { href: "/#smart-ordering", label: t.footer.smartOrdering },
     ],
@@ -48,6 +49,7 @@ export const sitemapPages: Array<{ path: string; updated: string; languages?: bo
   { path: "", updated: "2026-12-25", languages: true },
   { path: "/sq", updated: "2026-12-25", languages: true },
   { path: "/mk", updated: "2026-12-25", languages: true },
+  { path: "/why-numera", updated: "2026-12-25" },
   { path: "/platform", updated: "2026-12-25" },
   { path: "/features", updated: "2026-12-25" },
   { path: "/solutions", updated: "2026-12-25" },

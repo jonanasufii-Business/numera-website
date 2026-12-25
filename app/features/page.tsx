@@ -9,7 +9,7 @@ import { breadcrumbs, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Inventory, invoicing and delivery features",
   description:
-    "Stock in m², boxes and pieces, offers, reservations, invoices, dispatch notes, payments, supplier records and Smart Ordering. See what Numera does.",
+    "Stock in m², pieces and packs, offers, reservations, invoices, dispatch notes, payments, supplier records and Smart Ordering. See what Numera does.",
   path: "/features",
 });
 
@@ -39,7 +39,7 @@ const FEATURES: Feature[] = [
     lead: "Products, prices and stock you can trust, in the units your business actually uses.",
     Preview: APP_PREVIEWS.inventory,
     points: [
-      ["Pieces, square metres and conversions", "Sell by the m², store by the box, count by the piece. Numera converts between them."],
+      ["Pieces, square metres and conversions", "Keep each product in the unit you sell it in. Tiles bought by the piece are converted to m²."],
       ["Reserved and available stock", "See what's physically there and what's already promised to customers."],
       ["Movements and history", "Every receipt, delivery, return and correction is recorded against the product."],
       ["Specifications and purchasing data", "Keep dimensions, finishes, suppliers and purchase prices with each product."],

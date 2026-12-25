@@ -7,6 +7,8 @@ export type Landing = {
   lead: string;
   demo: string;
   walkthrough: string;
+  whyTitle: string;
+  why: Array<[string, string]>;
   featuresTitle: string;
   features: Array<[string, string]>;
   audienceTitle: string;
@@ -31,9 +33,18 @@ export const landing: Record<Exclude<Locale, "en">, Landing> = {
     lead: "Numera lidh stokun, shitjet, faturat, dërgesat dhe pagesat në një sistem të vetëm. Në shqip, maqedonisht dhe anglisht.",
     demo: "Provo demon",
     walkthrough: "Rezervo një prezantim",
+    whyTitle: "Pse Numera?",
+    why: [
+      ["Provoje para se të flasësh me ne", "Demoja hapet pa regjistrim dhe pa thirrje. Krijo një faturë dhe shiko vetë si punon."],
+      ["Dokumente në gjuhën e klientit", "Fatura, oferta dhe fletëdërgesa në shqip, maqedonisht ose anglisht, me EUR dhe MKD."],
+      ["Kapari dhe rezervimet nën kontroll", "Regjistro paradhënien, mbaje mallin të rezervuar dhe dërgoje me pjesë. Numera e di çfarë ka mbetur."],
+      ["Kujtesa për borxhet", "Numera e shkruan mesazhin për faturën e papaguar, miqësor ose më të prerë. Ti vetëm e kopjon dhe e dërgon."],
+      ["Malli që nuk lëviz", "Shiko cilat produkte nuk janë shitur prej 90, 180 ose 365 ditësh."],
+      ["Sugjerime që shpjegohen", "Çdo sugjerim për porosi tregon si është llogaritur. Vendos ti."],
+    ],
     featuresTitle: "Gjithçka që i duhet një biznesi me mallra.",
     features: [
-      ["Stoku dhe depoja", "Shit me m², ruaj me kuti dhe numëro me copë. Numera i konverton njësitë dhe tregon çfarë është e lirë dhe çfarë e rezervuar."],
+      ["Stoku dhe depoja", "Mallrat në m², copë ose pako. Numera i kthen copët në m² kur blen pllaka dhe tregon çfarë është e lirë dhe çfarë e rezervuar."],
       ["Ofertat dhe faturat", "Krijo oferta, profatura dhe fatura në PDF, pa i shkruar të dhënat dy herë."],
       ["Klientët dhe borxhet", "Ofertat, dërgesat, pagesat dhe borxhi i mbetur i çdo klienti në një histori."],
       ["Dërgesat", "Planifiko dërgesat, printo fletëdërgesat dhe dërgo një pjesë sot, pjesën tjetër më vonë."],
@@ -69,9 +80,18 @@ export const landing: Record<Exclude<Locale, "en">, Landing> = {
     lead: "Numera ги поврзува залихата, продажбата, фактурите, испораките и плаќањата во еден систем. На македонски, албански и англиски.",
     demo: "Пробај демо",
     walkthrough: "Закажи презентација",
+    whyTitle: "Зошто Numera?",
+    why: [
+      ["Пробај пред да разговараш со нас", "Демото се отвора без регистрација и без повик. Направи фактура и види како работи."],
+      ["Документи на јазикот на купувачот", "Фактури, понуди и испратници на македонски, албански или англиски, во MKD и EUR."],
+      ["Капар и резервации под контрола", "Запиши аванс, чувај ја стоката резервирана и испорачувај на делови. Numera знае што останало."],
+      ["Потсетници за долгови", "Numera ја пишува пораката за неплатената фактура, пријателска или построга. Ти само ја копираш и испраќаш."],
+      ["Стока што не се движи", "Види кои производи не се продале 90, 180 или 365 дена."],
+      ["Предлози со објаснување", "Секој предлог за нарачка покажува како е пресметан. Одлучуваш ти."],
+    ],
     featuresTitle: "Сè што му треба на бизнис со стока.",
     features: [
-      ["Залиха и магацин", "Продавај во м², чувај во кутии и брои по парче. Numera ги претвора единиците и покажува што е слободно, а што резервирано."],
+      ["Залиха и магацин", "Стока во м², парчиња или пакувања. Numera ги претвора парчињата во м² кога купуваш плочки и покажува што е слободно, а што резервирано."],
       ["Понуди и фактури", "Изработи понуди, профактури и фактури во PDF, без двојно внесување податоци."],
       ["Купувачи и долгови", "Понудите, испораките, плаќањата и преостанатиот долг на секој купувач во една историја."],
       ["Испораки", "Планирај испораки, печати испратници и испорачај дел денес, а остатокот подоцна."],

@@ -13,12 +13,14 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { Advantages } from "@/components/ui/Advantages";
+import { advantages } from "@/content/advantages";
 import { liveDemoPath } from "@/lib/config";
 import { t } from "@/lib/i18n";
 import styles from "./home.module.css";
 
 const ORIGIN_DETAILS = [
-  { Icon: Ruler, title: "m², boxes and pieces", text: "Converted for you" },
+  { Icon: Ruler, title: "m², pieces and packs", text: "Pieces converted to m²" },
   { Icon: CalendarClock, title: "Reservations", text: "With advance payments" },
   { Icon: PackageOpen, title: "Partial deliveries", text: "Half today, half later" },
   { Icon: Undo2, title: "Returns", text: "Stock and balances updated" },
@@ -87,6 +89,24 @@ export function Audiences() {
         </ul>
         <p className={styles.audiencesLink}>
           <Link href="/solutions">How Numera fits your business</Link>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+export function WhyNumera() {
+  return (
+    <section className="section section--sand" aria-labelledby="why-title">
+      <div className="container">
+        <div className="section-head">
+          <h2 id="why-title" className="display-2">
+            Why Numera.
+          </h2>
+        </div>
+        <Advantages items={advantages.slice(0, 6)} />
+        <p className={styles.audiencesLink}>
+          <Link href="/why-numera">All the reasons, and who it isn&apos;t for</Link>
         </p>
       </div>
     </section>
