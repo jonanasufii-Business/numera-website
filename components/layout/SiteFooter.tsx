@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
-import { localeNames, publishedLocales, t } from "@/lib/i18n";
-import { localeHome } from "@/lib/seo";
+import { t } from "@/lib/i18n";
 import { footerNav } from "@/lib/site";
+import { LanguageLinks } from "./LanguageLinks";
 import { Logo } from "./Logo";
 import styles from "./SiteFooter.module.css";
 
@@ -37,13 +37,7 @@ export function SiteFooter() {
       </div>
       <div className={`container ${styles.base}`}>
         <p>© {year} Numera</p>
-        <nav aria-label={t.footer.languages} className={styles.languages}>
-          {publishedLocales.map((locale) => (
-            <Link key={locale} href={localeHome[locale]} hrefLang={locale} lang={locale}>
-              {localeNames[locale]}
-            </Link>
-          ))}
-        </nav>
+        <LanguageLinks className={styles.languages} />
       </div>
     </footer>
   );

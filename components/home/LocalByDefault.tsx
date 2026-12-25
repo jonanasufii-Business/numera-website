@@ -53,7 +53,9 @@ export function LocalByDefault() {
           <dd>
             {l.doc} INV-1093
           </dd>
-          <span className="demo-flag">Illustrative</span>
+          <dd>
+            <span className="demo-flag">Illustrative</span>
+          </dd>
         </div>
         <div>
           <dt>{l.customer}</dt>

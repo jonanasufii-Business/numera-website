@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { liveDemoPath } from "@/lib/config";
 import { t } from "@/lib/i18n";
 import { mainNav } from "@/lib/site";
+import { LanguageLinks } from "./LanguageLinks";
 import { Logo } from "./Logo";
 import styles from "./SiteHeader.module.css";
 
@@ -60,6 +61,7 @@ export function SiteHeader() {
         </nav>
 
         <div className={styles.actions}>
+          <LanguageLinks short className={styles.languages} current={pathname} />
           <a href={liveDemoPath} className="btn btn--small">
             {t.nav.liveDemo}
           </a>
@@ -90,6 +92,7 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
+        <LanguageLinks className={styles.mobileLanguages} current={pathname} onNavigate={() => setOpen(false)} />
         <div className={styles.mobileActions}>
           <a href={liveDemoPath} className="btn">
             {t.nav.liveDemo}
