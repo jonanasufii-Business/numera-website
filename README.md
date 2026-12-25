@@ -134,7 +134,7 @@ The site is a standard Next.js app with three server routes. Recommended: **Verc
 
 ### Vercel
 1. Import the repository. Framework: Next.js (auto-detected).
-2. Set environment variables for **Production**: `NEXT_PUBLIC_SITE_ENV=production`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_CONTACT_EMAIL`, `NUMERA_SUBMISSIONS_API_URL`, `NUMERA_SUBMISSIONS_API_KEY`.
+2. Set environment variables for **Production**: `NEXT_PUBLIC_SITE_ENV=production`, `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_CONTACT_EMAIL`, `NUMERA_SUBMISSIONS_API_URL`, `NUMERA_SUBMISSIONS_API_KEY`.
 3. For **Preview** deployments, leave `NEXT_PUBLIC_SITE_ENV` unset (keeps them out of search engines) and set `NUMERA_FORMS_MODE=mock` or point to a staging API.
 4. Add domains `numera-business.com` and `www.numera-business.com` (redirect `www` → apex).
 
