@@ -1,18 +1,30 @@
-import type { Metadata } from "next";
+import Link from "next/link";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHeader } from "@/components/ui/PageHeader";
 import styles from "@/components/ui/pages.module.css";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { breadcrumbs, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Solutions",
+export const metadata = pageMetadata({
+  title: "Software for wholesalers, showrooms and retailers",
   description:
-    "Numera for construction material suppliers, tile and sanitary showrooms, wholesalers, distributors and product-based retailers.",
-  alternates: { canonical: "/solutions" },
+    "Numera for construction material suppliers, tile and sanitary showrooms, wholesalers, distributors and retailers that manage real stock.",
+  path: "/solutions",
+});
+
+type Solution = {
+  id: string;
+  title: string;
+  lead: string;
+  points: string[];
+  /** Page that covers this business type in depth. */
+  more?: { href: string; label: string };
 };
 
-const SOLUTIONS = [
+const SOLUTIONS: Solution[] = [
   {
     id: "construction-materials",
+    more: { href: "/solutions/construction-materials", label: "Software for tile and building material stores" },
     title: "Construction materials, tiles and sanitary",
     lead: "Where Numera started. Products sold in m², boxes, bags and pieces; projects that run for weeks; deliveries that rarely happen in one go.",
     points: [
@@ -60,6 +72,7 @@ const SOLUTIONS = [
 export default function SolutionsPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "Solutions", path: "/solutions" }])} />
       <PageHeader
         title="Made for businesses with real stock."
         lead="Numera is most valuable for companies that manage physical products, customers, suppliers, sales and deliveries together."
@@ -82,6 +95,11 @@ export default function SolutionsPage() {
                   {s.title}
                 </h2>
                 <p className={styles.blockLead}>{s.lead}</p>
+                {s.more && (
+                  <p className={styles.blockLead}>
+                    <Link href={s.more.href}>{s.more.label}</Link>
+                  </p>
+                )}
               </div>
               <ul className={styles.list}>
                 {s.points.map((p) => (

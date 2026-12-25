@@ -27,7 +27,7 @@ export const en = {
     smartOrdering: "Smart Ordering",
     privacy: "Privacy policy",
     terms: "Terms of use",
-    languageNote: "Website in English. Albanian and Macedonian versions are in preparation.",
+    languages: "Languages",
   },
   demo: {
     illustrative: "Illustrative data",

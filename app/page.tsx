@@ -1,5 +1,5 @@
 import { Coins, FileDown, Languages } from "lucide-react";
-import type { Metadata } from "next";
+import Link from "next/link";
 import { AskNumera } from "@/components/home/AskNumera";
 import { Hero } from "@/components/home/Hero";
 import { Audiences, ClosingCta, LiveDemoCta, Origins } from "@/components/home/HomeSections";
@@ -12,10 +12,15 @@ import { ScatteredToSynced } from "@/components/home/ScatteredToSynced";
 import { SmartOrdering } from "@/components/home/SmartOrdering";
 import { DemoBoundary } from "@/components/ui/DemoBoundary";
 import { siteConfig } from "@/lib/config";
+import { homeLanguages, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+export const metadata = pageMetadata({
+  title: "Inventory, sales and invoicing software",
+  description:
+    "Business management software for companies with real stock. Numera connects inventory, sales, deliveries, invoices, payments and purchasing in one place.",
+  path: "/",
+  languages: homeLanguages,
+});
 
 function Head({ id, title, lead }: { id: string; title: string; lead?: string }) {
   return (
@@ -100,7 +105,9 @@ export default function HomePage() {
             <ul className={homeStyles.localIcons}>
               <li>
                 <Languages size={22} strokeWidth={1.6} aria-hidden="true" />
-                Shqip, Македонски, English
+                <span>
+                  <Link href="/sq" hrefLang="sq" lang="sq">Shqip</Link>, <Link href="/mk" hrefLang="mk" lang="mk">Македонски</Link>, English
+                </span>
               </li>
               <li>
                 <Coins size={22} strokeWidth={1.6} aria-hidden="true" />

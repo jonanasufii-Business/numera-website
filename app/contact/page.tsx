@@ -1,19 +1,22 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { PageHeader } from "@/components/ui/PageHeader";
 import styles from "@/components/ui/pages.module.css";
 import { liveDemoPath, siteConfig } from "@/lib/config";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { breadcrumbs, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact",
-  description: "Questions about Numera? Send us a message and we'll reply personally.",
-  alternates: { canonical: "/contact" },
-};
+  description:
+    "Questions about Numera, the business management software for companies with real stock? Send us a message and a person will reply.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "Contact", path: "/contact" }])} />
       <PageHeader title="Talk to us." lead="Questions about Numera, partnerships or press: send a message and a person will reply." />
       <section className="section">
         <div className={`container ${styles.split}`}>

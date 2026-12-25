@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import { ModuleExplorer } from "@/components/home/ModuleExplorer";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { DemoBoundary } from "@/components/ui/DemoBoundary";
 import { PageHeader } from "@/components/ui/PageHeader";
 import styles from "@/components/ui/pages.module.css";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { breadcrumbs, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Platform",
+export const metadata = pageMetadata({
+  title: "Business management platform",
   description:
-    "How Numera connects inventory, customers, suppliers, sales, deliveries and finance around one shared set of business records.",
-  alternates: { canonical: "/platform" },
-};
+    "One platform for stock, customers, suppliers, sales, deliveries and finance. See how Numera keeps every record connected, in Albanian, Macedonian and English.",
+  path: "/platform",
+});
 
 const HUB = [
   { name: "Inventory", text: "Stock, units, movements" },
@@ -39,6 +40,7 @@ const CAPABILITIES = [
 export default function PlatformPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "Platform", path: "/platform" }])} />
       <PageHeader
         title="One platform. One version of the truth."
         lead="Numera isn't an invoicing app with stock bolted on, or a CRM that doesn't know your warehouse. Every module works from the same records, so every number agrees with every other number."

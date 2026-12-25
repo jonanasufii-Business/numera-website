@@ -43,14 +43,17 @@ export const footerNav = [
   },
 ] as const;
 
-/** Pages listed in the sitemap. */
-export const sitemapPages = [
-  { path: "", priority: 1 },
-  { path: "/platform", priority: 0.9 },
-  { path: "/features", priority: 0.9 },
-  { path: "/solutions", priority: 0.8 },
-  { path: "/about", priority: 0.7 },
-  { path: "/walkthrough", priority: 0.8 },
-  { path: "/apply", priority: 0.8 },
-  { path: "/contact", priority: 0.6 },
+/** Pages listed in the sitemap. Change `updated` when the page's content changes, not on every deploy. */
+export const sitemapPages: Array<{ path: string; updated: string; languages?: boolean }> = [
+  { path: "", updated: "2026-12-25", languages: true },
+  { path: "/sq", updated: "2026-12-25", languages: true },
+  { path: "/mk", updated: "2026-12-25", languages: true },
+  { path: "/platform", updated: "2026-12-25" },
+  { path: "/features", updated: "2026-12-25" },
+  { path: "/solutions", updated: "2026-12-25" },
+  { path: "/solutions/construction-materials", updated: "2026-12-25" },
+  { path: "/about", updated: "2026-12-25" },
+  { path: "/walkthrough", updated: "2026-12-25" },
+  { path: "/apply", updated: "2026-12-25" },
+  { path: "/contact", updated: "2026-12-25" },
 ];

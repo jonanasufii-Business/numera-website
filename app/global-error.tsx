@@ -4,7 +4,7 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
   return (
     <html lang="en">
       <body style={{ fontFamily: "system-ui, sans-serif", background: "#f8f6f1", color: "#1d1d1b", padding: "4rem 1.5rem" }}>
-        <h1 style={{ fontWeight: 500 }}>Numera.com is having a problem.</h1>
+        <h1 style={{ fontWeight: 500 }}>Numera is having a problem.</h1>
         <p>Reload the page or come back in a few minutes.</p>
         <button
           type="button"

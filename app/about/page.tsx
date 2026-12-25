@@ -1,19 +1,21 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHeader } from "@/components/ui/PageHeader";
 import styles from "@/components/ui/pages.module.css";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { breadcrumbs, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata = pageMetadata({
+  title: "About: software built inside a real business",
   description:
-    "Numera was developed around the daily operations of Number 1, a business selling construction materials, ceramic tiles and sanitary products.",
-  alternates: { canonical: "/about" },
-};
+    "Numera grew out of the daily work of Number 1, a business selling construction materials, ceramic tiles and sanitary products. Read how it started.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "About", path: "/about" }])} />
       <PageHeader
         title="Developed where the work happens."
         lead="Numera wasn't designed from a list of hypothetical requirements. It grew out of the daily operations of a real business, one problem at a time."

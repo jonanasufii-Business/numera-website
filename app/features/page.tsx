@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import { APP_PREVIEWS } from "@/components/product/AppPreviews";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHeader } from "@/components/ui/PageHeader";
 import styles from "@/components/ui/pages.module.css";
 import { siteConfig } from "@/lib/config";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { breadcrumbs, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Features",
+export const metadata = pageMetadata({
+  title: "Inventory, invoicing and delivery features",
   description:
-    "Inventory, customers, suppliers, offers, reservations, deliveries, invoicing, payments, returns, expenses, reports and Smart Ordering in Numera.",
-  alternates: { canonical: "/features" },
-};
+    "Stock in m², boxes and pieces, offers, reservations, invoices, dispatch notes, payments, supplier records and Smart Ordering. See what Numera does.",
+  path: "/features",
+});
 
 type Feature = {
   id: string;
@@ -118,6 +119,7 @@ const FEATURES: Feature[] = [
 export default function FeaturesPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "Features", path: "/features" }])} />
       <PageHeader
         title="Everything a product business runs on."
         lead="Each feature is useful on its own. Together they remove the copying, checking and guessing between them."

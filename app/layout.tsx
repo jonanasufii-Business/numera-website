@@ -6,34 +6,20 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { isProductionSite, siteConfig } from "@/lib/config";
-import { defaultLocale, ogLocale } from "@/lib/i18n";
+import { defaultLocale, publishedLocales } from "@/lib/i18n";
 
+const title = "Inventory, sales and invoicing software | Numera";
 const description =
-  "Numera connects inventory, sales, deliveries, invoices, payments and purchasing in one business management platform, built around the daily work of product-based businesses.";
+  "Business management software for companies with real stock. Numera connects inventory, sales, deliveries, invoices, payments and purchasing in one place.";
 
+/** Defaults. Every page sets its own through pageMetadata, so no canonical here: a missing page must not point to the homepage. */
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
-  title: {
-    default: "Numera — Your entire business. In sync.",
-    template: "%s — Numera",
-  },
+  title: { default: title, template: "%s | Numera" },
   description,
   applicationName: "Numera",
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    siteName: "Numera",
-    locale: ogLocale[defaultLocale],
-    url: "/",
-    title: "Numera — Your entire business. In sync.",
-    description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Numera — Your entire business. In sync.",
-    description,
-  },
   robots: isProductionSite ? { index: true, follow: true } : { index: false, follow: false },
 };
 
@@ -43,15 +29,28 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const organizationId = `${siteConfig.siteUrl}/#organization`;
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Organization",
+      "@id": organizationId,
       name: "Numera",
+      alternateName: "Numera Business",
       url: siteConfig.siteUrl,
       logo: `${siteConfig.siteUrl}/brand/numera-mark.png`,
       email: siteConfig.contactEmail,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteConfig.siteUrl}/#website`,
+      name: "Numera",
+      alternateName: ["Numera Business", "numera-business.com"],
+      url: `${siteConfig.siteUrl}/`,
+      inLanguage: publishedLocales,
+      publisher: { "@id": organizationId },
     },
     {
       "@type": "SoftwareApplication",
@@ -60,6 +59,8 @@ const jsonLd = {
       operatingSystem: "Web",
       url: siteConfig.siteUrl,
       description,
+      inLanguage: ["en", "sq", "mk"],
+      publisher: { "@id": organizationId },
     },
   ],
 };
@@ -75,10 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={jsonLd} />
         {provider === "plausible" && (
           <Script defer data-domain={domain} src="https://plausible.io/js/script.js" strategy="afterInteractive" />
         )}

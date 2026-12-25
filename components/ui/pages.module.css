@@ -293,6 +293,7 @@
   padding: 18px 0;
   border-bottom: 1px solid var(--line);
   display: grid;
+  align-content: start;
   gap: 4px;
 }
 
@@ -321,4 +322,8 @@
 .ctaActions {
   display: grid;
   gap: var(--space-4);
+}
+
+.headerActions {
+  margin-top: var(--space-6);
 }

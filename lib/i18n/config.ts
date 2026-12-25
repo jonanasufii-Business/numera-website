@@ -1,16 +1,17 @@
 /**
  * Internationalisation readiness.
- * The site ships in English. Albanian and Macedonian are prepared as locales:
- * shared UI strings live in ./dictionaries. To launch a language, add its
- * dictionary, move page copy into it, and introduce an app/[locale] segment.
+ * The site is in English, with one landing page each in Albanian and Macedonian
+ * (content/landing.ts). Shared UI strings live in ./dictionaries. To translate
+ * the whole site, add the dictionaries, move page copy into them, and introduce
+ * an app/[locale] segment.
  */
 export const locales = ["en", "sq", "mk"] as const;
 export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = "en";
 
-/** Locales that are actually published on the site today. */
-export const publishedLocales: Locale[] = ["en"];
+/** Locales with a published homepage. Albanian and Macedonian have a landing page (/sq, /mk); the other pages are English. */
+export const publishedLocales: Locale[] = ["en", "sq", "mk"];
 
 export const localeNames: Record<Locale, string> = {
   en: "English",

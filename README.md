@@ -164,7 +164,11 @@ Put it behind HTTPS (nginx, Caddy or a load balancer) and forward `X-Forwarded-F
 
 ## Internationalisation
 
-English is published. `lib/i18n/config.ts` defines `en`, `sq`, `mk`; shared UI strings (navigation, footer, CTAs, form messages) live in `lib/i18n/dictionaries/en.ts`. To launch a language: add `sq.ts` / `mk.ts` with the same shape, move page body copy from components into dictionaries, add an `app/[locale]` segment, and add `alternates.languages` to metadata. Fonts already cover both scripts.
+The site is in English, with one landing page each in Albanian (`/sq`) and Macedonian (`/mk`); their copy is in `content/landing.ts` and needs native-speaker review. The three homepages point to each other with `hreflang` (`homeLanguages` in `lib/seo.ts`). Shared UI strings (navigation, footer, CTAs, form messages) live in `lib/i18n/dictionaries/en.ts`. To translate the whole site: add `sq.ts` / `mk.ts` with the same shape, move page body copy from components into dictionaries, and add an `app/[locale]` segment. Fonts already cover both scripts.
+
+## Search engines
+
+Every page sets its title, description, canonical and social tags through `pageMetadata` (`lib/seo.ts`). When you add a page, also list it in `sitemapPages` (`lib/site.ts`), and change its `updated` date when its content changes.
 
 ---
 

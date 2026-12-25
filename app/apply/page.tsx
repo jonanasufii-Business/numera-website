@@ -1,19 +1,22 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ApplicationForm } from "@/components/forms/ApplicationForm";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { liveDemoPath } from "@/lib/config";
 import styles from "@/components/ui/pages.module.css";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { breadcrumbs, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Apply for access",
-  description: "Apply for Numera for your company. Every application is reviewed before company access is activated.",
-  alternates: { canonical: "/apply" },
-};
+  description:
+    "Apply for Numera for your company. It takes about four minutes, and our team reviews every application before access is activated.",
+  path: "/apply",
+});
 
 export default function ApplyPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "Apply for access", path: "/apply" }])} />
       <PageHeader
         title="Apply for access."
         lead="Tell us about your company. It takes about four minutes, and every application is reviewed by our team before access is activated."

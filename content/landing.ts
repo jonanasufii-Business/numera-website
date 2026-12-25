@@ -1,0 +1,102 @@
+import type { Locale } from "@/lib/i18n/config";
+
+export type Landing = {
+  metaTitle: string;
+  metaDescription: string;
+  title: string;
+  lead: string;
+  demo: string;
+  walkthrough: string;
+  featuresTitle: string;
+  features: Array<[string, string]>;
+  audienceTitle: string;
+  audienceLead: string;
+  audience: string[];
+  originTitle: string;
+  origin: string[];
+  faqTitle: string;
+  faq: Array<[string, string]>;
+  closingTitle: string;
+  /** The rest of the site and the forms are in English; say so before the visitor clicks. */
+  englishNote: string;
+};
+
+/** Landing pages at /sq and /mk. Every claim here also appears on the English pages. Needs native-speaker review. */
+export const landing: Record<Exclude<Locale, "en">, Landing> = {
+  sq: {
+    metaTitle: "Program për stok, shitje dhe faturim",
+    metaDescription:
+      "Numera është program për menaxhimin e biznesit: stoku, ofertat, faturat, dërgesat, pagesat dhe furnitorët në një vend. Në shqip, me EUR dhe MKD.",
+    title: "Program për menaxhimin e biznesit.",
+    lead: "Numera lidh stokun, shitjet, faturat, dërgesat dhe pagesat në një sistem të vetëm. Në shqip, maqedonisht dhe anglisht.",
+    demo: "Provo demon",
+    walkthrough: "Rezervo një prezantim",
+    featuresTitle: "Gjithçka që i duhet një biznesi me mallra.",
+    features: [
+      ["Stoku dhe depoja", "Shit me m², ruaj me kuti dhe numëro me copë. Numera i konverton njësitë dhe tregon çfarë është e lirë dhe çfarë e rezervuar."],
+      ["Ofertat dhe faturat", "Krijo oferta, profatura dhe fatura në PDF, pa i shkruar të dhënat dy herë."],
+      ["Klientët dhe borxhet", "Ofertat, dërgesat, pagesat dhe borxhi i mbetur i çdo klienti në një histori."],
+      ["Dërgesat", "Planifiko dërgesat, printo fletëdërgesat dhe dërgo një pjesë sot, pjesën tjetër më vonë."],
+      ["Furnitorët dhe blerjet", "Faturat e furnitorëve, pagesat e pjesshme dhe kthimet, me shumën që ke ende për të paguar."],
+      ["Porositja e zgjuar", "Sugjerime se çfarë të porosisësh dhe sa, sipas shitjeve, stokut dhe rezervimeve."],
+      ["Shpenzimet dhe raportet", "Shpenzimet, pagat dhe raportet e biznesit, me eksport në Excel."],
+      ["Ekipi", "Llogari e veçantë për çdo punonjës, me qasje sipas rolit."],
+    ],
+    audienceTitle: "Për biznese që kanë stok.",
+    audienceLead: "Numera u ndihmon kompanive që blejnë, ruajnë, shesin dhe dërgojnë mallra.",
+    audience: ["Materiale ndërtimi", "Pllaka dhe sanitari", "Sallone ekspozimi", "Shitje me shumicë", "Distributorë", "Dyqane me pakicë"],
+    originTitle: "I krijuar brenda një biznesi të vërtetë.",
+    origin: [
+      "Numera filloi si sistemi i Number 1, një biznes që shet materiale ndërtimi, pllaka qeramike dhe sanitari.",
+      "Më parë, stoku mbahej në një vend, faturat në një tjetër dhe pagesat e klientëve në fletore. Sot janë të lidhura: kur malli dërgohet, stoku dhe kartela e klientit përditësohen bashkë.",
+    ],
+    faqTitle: "Pyetje të shpeshta",
+    faq: [
+      ["A është Numera në shqip?", "Po. Programi punon në shqip, maqedonisht dhe anglisht, edhe brenda së njëjtës kompani."],
+      ["A mund të punoj me euro dhe denarë?", "Po. Pagesat dhe borxhet mund t'i regjistrosh në EUR dhe MKD."],
+      ["A mund ta provoj para se të vendos?", "Po. Demoja hapet pa regjistrim dhe përmban një kompani të shpikur pllakash. Mund të rezervosh edhe një prezantim prej rreth 30 minutash."],
+      ["Si e marr për kompaninë time?", "Plotëso aplikimin. Ekipi ynë e shqyrton dhe pas miratimit e aktivizon kompaninë tënde."],
+      ["A e zëvendëson kontabilistin?", "Jo. Numera jep raporte për drejtimin e biznesit, por jo kontabilitet të certifikuar ose deklarata tatimore."],
+    ],
+    closingTitle: "Shihe Numera me produktet e tua.",
+    englishNote: "Formularët dhe faqet e tjera janë në anglisht. Mund të na shkruash në shqip.",
+  },
+  mk: {
+    metaTitle: "Програма за залиха, продажба и фактури",
+    metaDescription:
+      "Numera е софтвер за водење бизнис: залиха, понуди, фактури, испораки, плаќања и добавувачи на едно место. На македонски, во денари и евра.",
+    title: "Софтвер за водење бизнис.",
+    lead: "Numera ги поврзува залихата, продажбата, фактурите, испораките и плаќањата во еден систем. На македонски, албански и англиски.",
+    demo: "Пробај демо",
+    walkthrough: "Закажи презентација",
+    featuresTitle: "Сè што му треба на бизнис со стока.",
+    features: [
+      ["Залиха и магацин", "Продавај во м², чувај во кутии и брои по парче. Numera ги претвора единиците и покажува што е слободно, а што резервирано."],
+      ["Понуди и фактури", "Изработи понуди, профактури и фактури во PDF, без двојно внесување податоци."],
+      ["Купувачи и долгови", "Понудите, испораките, плаќањата и преостанатиот долг на секој купувач во една историја."],
+      ["Испораки", "Планирај испораки, печати испратници и испорачај дел денес, а остатокот подоцна."],
+      ["Добавувачи и набавки", "Фактури од добавувачи, делумни плаќања и поврати, со износот што сè уште го должиш."],
+      ["Паметно нарачување", "Предлози што да нарачаш и колку, според продажбата, залихата и резервациите."],
+      ["Трошоци и извештаи", "Трошоци, плати и деловни извештаи, со извоз во Excel."],
+      ["Тим", "Посебна сметка за секој вработен, со пристап според улогата."],
+    ],
+    audienceTitle: "За бизниси што имаат залиха.",
+    audienceLead: "Numera им помага на компании што купуваат, складираат, продаваат и испорачуваат стока.",
+    audience: ["Градежни материјали", "Плочки и санитарија", "Изложбени салони", "Големопродажба", "Дистрибутери", "Малопродажба"],
+    originTitle: "Создаден во вистински бизнис.",
+    origin: [
+      "Numera започна како систем на Number 1, бизнис што продава градежни материјали, керамички плочки и санитарија.",
+      "Претходно залихата се водеше на едно место, фактурите на друго, а плаќањата на купувачите во тетратка. Денес се поврзани: кога стоката ќе се испорача, залихата и картицата на купувачот се ажурираат заедно.",
+    ],
+    faqTitle: "Чести прашања",
+    faq: [
+      ["Дали Numera е на македонски?", "Да. Програмата работи на македонски, албански и англиски, и во рамки на иста компанија."],
+      ["Може ли да работам со денари и евра?", "Да. Плаќањата и долговите може да се водат во MKD и EUR."],
+      ["Може ли да ја пробам пред да одлучам?", "Да. Демото се отвора без регистрација и содржи измислена компанија за плочки. Може да закажеш и презентација од околу 30 минути."],
+      ["Како да ја добијам за мојата компанија?", "Пополни ја пријавата. Нашиот тим ја разгледува и по одобрувањето ја активира твојата компанија."],
+      ["Дали го заменува сметководителот?", "Не. Numera дава извештаи за водење на бизнисот, но не и сертифицирано сметководство или даночни пријави."],
+    ],
+    closingTitle: "Види ја Numera со твоите производи.",
+    englishNote: "Формуларите и другите страници се на англиски. Може да ни пишеш на македонски.",
+  },
+};
