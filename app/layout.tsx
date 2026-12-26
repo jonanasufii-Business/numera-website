@@ -29,19 +29,21 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const organizationId = `${siteConfig.siteUrl}/#organization`;
+const brandId = `${siteConfig.siteUrl}/#brand`;
+
+// Numera is a software product, not a registered company, so it is described as a brand and not as an Organization.
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": organizationId,
+      "@type": "Brand",
+      "@id": brandId,
       name: "Numera",
       alternateName: "Numera Business",
       url: siteConfig.siteUrl,
       logo: `${siteConfig.siteUrl}/brand/numera-mark.png`,
-      email: siteConfig.contactEmail,
+      sameAs: [siteConfig.instagramUrl],
     },
     {
       "@type": "WebSite",
@@ -50,7 +52,7 @@ const jsonLd = {
       alternateName: ["Numera Business", "numera-business.com"],
       url: `${siteConfig.siteUrl}/`,
       inLanguage: publishedLocales,
-      publisher: { "@id": organizationId },
+      about: { "@id": brandId },
     },
     {
       "@type": "SoftwareApplication",
@@ -60,7 +62,8 @@ const jsonLd = {
       url: siteConfig.siteUrl,
       description,
       inLanguage: ["en", "sq", "mk"],
-      publisher: { "@id": organizationId },
+      brand: { "@id": brandId },
+      sameAs: [siteConfig.instagramUrl],
     },
   ],
 };

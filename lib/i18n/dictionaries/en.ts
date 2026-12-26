@@ -20,7 +20,8 @@ export const en = {
   footer: {
     tagline: "One connected place for inventory, sales, deliveries and money.",
     product: "Product",
-    company: "Company",
+    more: "More",
+    instagram: "Instagram",
     getStarted: "Get started",
     legal: "Legal",
     whyNumera: "Why Numera",

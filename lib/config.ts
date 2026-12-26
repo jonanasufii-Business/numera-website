@@ -21,6 +21,7 @@ export const siteConfig = {
   demoUrl: trimSlash(process.env.NEXT_PUBLIC_DEMO_URL || "https://demo.numera-business.com"),
   siteEnv: process.env.NEXT_PUBLIC_SITE_ENV || "development",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@numera-business.com",
+  instagramUrl: "https://www.instagram.com/numera.eu/",
   analytics: {
     provider: process.env.NEXT_PUBLIC_ANALYTICS_PROVIDER || "",
     domain: process.env.NEXT_PUBLIC_ANALYTICS_DOMAIN || "numera-business.com",

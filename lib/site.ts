@@ -1,4 +1,4 @@
-import { liveDemoPath } from "./config";
+import { liveDemoPath, siteConfig } from "./config";
 import { t } from "./i18n";
 
 export const mainNav = [
@@ -21,10 +21,11 @@ export const footerNav = [
     ],
   },
   {
-    title: t.footer.company,
+    title: t.footer.more,
     links: [
       { href: "/about", label: t.nav.about },
       { href: "/contact", label: t.nav.contact },
+      { href: siteConfig.instagramUrl, label: t.footer.instagram, external: true },
     ],
   },
   {
