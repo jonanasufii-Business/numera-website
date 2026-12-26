@@ -14,7 +14,16 @@ const nextConfig: NextConfig = {
   images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
     // Temporary on purpose: browsers cache permanent redirects, and the demo address may change.
-    return [{ source: "/demo", destination: `${siteConfig.demoUrl}/?lang=en`, permanent: false }];
+    const demo = (source: string, lang: "en" | "al" | "mk") => ({ source, destination: `${siteConfig.demoUrl}/?lang=${lang}`, permanent: false });
+    const browserLanguage = (value: string) => ({ has: [{ type: "header" as const, key: "accept-language", value }] });
+    return [
+      demo("/sq/demo", "al"),
+      demo("/mk/demo", "mk"),
+      // Plain /demo follows the visitor's first browser language; everyone else gets English.
+      { ...demo("/demo", "al"), ...browserLanguage("sq.*") },
+      { ...demo("/demo", "mk"), ...browserLanguage("mk.*") },
+      demo("/demo", "en"),
+    ];
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

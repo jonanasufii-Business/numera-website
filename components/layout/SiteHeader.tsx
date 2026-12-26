@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { liveDemoPath } from "@/lib/config";
+import { liveDemoPath, liveDemoUrl } from "@/lib/config";
 import { t } from "@/lib/i18n";
+import { localeWalkthrough } from "@/lib/seo";
 import { mainNav } from "@/lib/site";
 import { LanguageLinks } from "./LanguageLinks";
 import { Logo } from "./Logo";
@@ -41,6 +42,10 @@ export function SiteHeader() {
     };
   }, [open]);
 
+  // On the Albanian and Macedonian pages, the demo and the booking form stay in that language.
+  const locale = pathname.match(/^\/(sq|mk)(?=\/|$)/)?.[1] as "sq" | "mk" | undefined;
+  const demoHref = locale ? liveDemoUrl[locale] : liveDemoPath;
+
   const isActive = (href: string) => !href.includes("#") && pathname.startsWith(href);
 
   return (
@@ -62,7 +67,7 @@ export function SiteHeader() {
 
         <div className={styles.actions}>
           <LanguageLinks short className={styles.languages} current={pathname} />
-          <a href={liveDemoPath} className="btn btn--small">
+          <a href={demoHref} className="btn btn--small">
             {t.nav.liveDemo}
           </a>
         </div>
@@ -94,10 +99,10 @@ export function SiteHeader() {
         </nav>
         <LanguageLinks className={styles.mobileLanguages} current={pathname} onNavigate={() => setOpen(false)} />
         <div className={styles.mobileActions}>
-          <a href={liveDemoPath} className="btn">
+          <a href={demoHref} className="btn">
             {t.nav.liveDemo}
           </a>
-          <Link href="/walkthrough" className="btn btn--secondary" onClick={() => setOpen(false)}>
+          <Link href={localeWalkthrough[locale ?? "en"]} className="btn btn--secondary" onClick={() => setOpen(false)}>
             {t.nav.bookWalkthrough}
           </Link>
         </div>

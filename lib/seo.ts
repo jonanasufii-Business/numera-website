@@ -8,6 +8,11 @@ export const localeHome: Record<Locale, string> = { en: "/", sq: "/sq", mk: "/mk
 /** hreflang set shared by the three homepages. Each page must list all of them, itself included. */
 export const homeLanguages: Record<string, string> = { ...localeHome, "x-default": "/" };
 
+/** The booking page in each language. */
+export const localeWalkthrough: Record<Locale, string> = { en: "/walkthrough", sq: "/sq/walkthrough", mk: "/mk/walkthrough" };
+
+export const walkthroughLanguages: Record<string, string> = { ...localeWalkthrough, "x-default": "/walkthrough" };
+
 type PageSeo = {
   /** Without the brand; " | Numera" is appended. */
   title: string;

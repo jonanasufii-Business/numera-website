@@ -11,10 +11,16 @@ export function Success({
   state,
   title,
   children,
+  reference = "Reference",
+  home = "Back to the homepage",
+  homePath = "/",
 }: {
   state: Extract<FormState, { phase: "success" }>;
   title: string;
   children: React.ReactNode;
+  reference?: string;
+  home?: string;
+  homePath?: string;
 }) {
   return (
     <div className={styles.success} role="status" tabIndex={-1} ref={(el) => el?.focus()}>
@@ -25,24 +31,32 @@ export function Success({
       </svg>
       <h2 className={styles.successTitle}>{state.mock ? `${title} (preview only)` : title}</h2>
       <div className={styles.successBody}>{children}</div>
-      {state.reference && <p className={styles.reference}>Reference: {state.reference}</p>}
+      {state.reference && <p className={styles.reference}>{reference}: {state.reference}</p>}
       <p>
-        <Link href="/">Back to the homepage</Link>
+        <Link href={homePath}>{home}</Link>
       </p>
     </div>
   );
 }
 
-export function Failure({ state }: { state: Extract<FormState, { phase: "failed" }> }) {
+export function Failure({
+  state,
+  generic = t.forms.errors.generic,
+  unavailable = t.forms.errors.unavailable,
+}: {
+  state: Extract<FormState, { phase: "failed" }>;
+  generic?: string;
+  unavailable?: string;
+}) {
   return (
     <FormBanner tone="error">
       {state.reason === "unavailable" ? (
         <>
-          {t.forms.errors.unavailable}{" "}
+          {unavailable}{" "}
           <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
         </>
       ) : (
-        t.forms.errors.generic
+        generic
       )}
     </FormBanner>
   );

@@ -4,14 +4,14 @@ import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTML
 import { t } from "@/lib/i18n";
 import styles from "./forms.module.css";
 
-type Base = { name: string; label: string; error?: string; hint?: string; optional?: boolean };
+type Base = { name: string; label: string; error?: string; hint?: string; optional?: boolean; optionalLabel?: string };
 
-function Wrap({ name, label, error, hint, optional, children }: Base & { children: ReactNode }) {
+function Wrap({ name, label, error, hint, optional, optionalLabel = t.forms.optional.toLowerCase(), children }: Base & { children: ReactNode }) {
   return (
     <div className={styles.field} data-invalid={!!error}>
       <label htmlFor={name} className={styles.label}>
         {label}
-        {optional && <span className={styles.optional}> ({t.forms.optional.toLowerCase()})</span>}
+        {optional && <span className={styles.optional}> ({optionalLabel})</span>}
       </label>
       {hint && (
         <p id={`${name}-hint`} className={styles.hint}>
@@ -32,9 +32,9 @@ function describedBy(name: string, error?: string, hint?: string) {
   return [hint && `${name}-hint`, error && `${name}-error`].filter(Boolean).join(" ") || undefined;
 }
 
-export function TextField({ name, label, error, hint, optional, ...rest }: Base & InputHTMLAttributes<HTMLInputElement>) {
+export function TextField({ name, label, error, hint, optional, optionalLabel, ...rest }: Base & InputHTMLAttributes<HTMLInputElement>) {
   return (
-    <Wrap name={name} label={label} error={error} hint={hint} optional={optional}>
+    <Wrap name={name} label={label} error={error} hint={hint} optional={optional} optionalLabel={optionalLabel}>
       <input
         id={name}
         name={name}
@@ -48,9 +48,9 @@ export function TextField({ name, label, error, hint, optional, ...rest }: Base 
   );
 }
 
-export function TextArea({ name, label, error, hint, optional, ...rest }: Base & TextareaHTMLAttributes<HTMLTextAreaElement>) {
+export function TextArea({ name, label, error, hint, optional, optionalLabel, ...rest }: Base & TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return (
-    <Wrap name={name} label={label} error={error} hint={hint} optional={optional}>
+    <Wrap name={name} label={label} error={error} hint={hint} optional={optional} optionalLabel={optionalLabel}>
       <textarea
         id={name}
         name={name}
@@ -148,7 +148,20 @@ export function ChoiceGroup({
   );
 }
 
-export function Consent({ checked, onChange, error }: { checked: boolean; onChange: (v: boolean) => void; error?: string }) {
+const consentText: [string, string, string] = ["Numera may contact me about this request. See the ", "privacy policy", "."];
+
+export function Consent({
+  checked,
+  onChange,
+  error,
+  text = consentText,
+}: {
+  checked: boolean;
+  onChange: (v: boolean) => void;
+  error?: string;
+  /** Text before the privacy link, the link, text after it. */
+  text?: [string, string, string];
+}) {
   return (
     <div className={styles.field} data-invalid={!!error}>
       <label className={styles.consent}>
@@ -161,7 +174,9 @@ export function Consent({ checked, onChange, error }: { checked: boolean; onChan
           aria-describedby={error ? "consent-error" : undefined}
         />
         <span>
-          Numera may contact me about this request. See the <a href="/privacy">privacy policy</a>.
+          {text[0]}
+          <a href="/privacy">{text[1]}</a>
+          {text[2]}
         </span>
       </label>
       {error && (

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { landing } from "@/content/landing";
 import { liveDemoUrl } from "@/lib/config";
+import { localeWalkthrough } from "@/lib/seo";
 import { PageHeader } from "./PageHeader";
 import { Advantages } from "./Advantages";
 import styles from "./pages.module.css";
@@ -13,7 +14,7 @@ export function LocaleLanding({ locale }: { locale: keyof typeof landing }) {
       <a href={liveDemoUrl[locale]} className="btn">
         {c.demo}
       </a>
-      <Link href="/walkthrough" className="btn btn--secondary">
+      <Link href={localeWalkthrough[locale]} className="btn btn--secondary">
         {c.walkthrough}
       </Link>
     </div>

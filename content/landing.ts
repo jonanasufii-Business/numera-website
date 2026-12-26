@@ -19,7 +19,7 @@ export type Landing = {
   faqTitle: string;
   faq: Array<[string, string]>;
   closingTitle: string;
-  /** The rest of the site and the forms are in English; say so before the visitor clicks. */
+  /** The rest of the site and the application form are in English; say so before the visitor clicks. */
   englishNote: string;
 };
 
@@ -70,7 +70,7 @@ export const landing: Record<Exclude<Locale, "en">, Landing> = {
       ["A e zëvendëson kontabilistin?", "Jo. Numera jep raporte për drejtimin e biznesit, por jo kontabilitet të certifikuar ose deklarata tatimore."],
     ],
     closingTitle: "Shihe Numera me produktet e tua.",
-    englishNote: "Formularët dhe faqet e tjera janë në anglisht. Mund të na shkruash në shqip.",
+    englishNote: "Aplikimi dhe faqet e tjera janë në anglisht. Mund të na shkruash në shqip.",
   },
   mk: {
     metaTitle: "Програма за залиха, продажба и фактури",
@@ -117,6 +117,6 @@ export const landing: Record<Exclude<Locale, "en">, Landing> = {
       ["Дали го заменува сметководителот?", "Не. Numera дава извештаи за водење на бизнисот, но не и сертифицирано сметководство или даночни пријави."],
     ],
     closingTitle: "Види ја Numera со твоите производи.",
-    englishNote: "Формуларите и другите страници се на англиски. Може да ни пишеш на македонски.",
+    englishNote: "Пријавата и другите страници се на англиски. Може да ни пишеш на македонски.",
   },
 };

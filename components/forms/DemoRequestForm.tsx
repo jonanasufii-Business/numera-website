@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { t } from "@/lib/i18n";
+import { walkthrough } from "@/content/walkthrough";
+import type { Locale } from "@/lib/i18n/config";
 import { demoRequestSchema } from "@/lib/submissions/schema";
 import { Consent, FormBanner, Honeypot, TextArea, TextField } from "./fields";
 import { Failure, Success } from "./Outcome";
@@ -10,9 +11,13 @@ import styles from "./forms.module.css";
 
 const empty = { contactName: "", email: "", companyName: "", phone: "", country: "", message: "", consent: false };
 
-export function DemoRequestForm() {
+export function DemoRequestForm({ locale = "en" }: { locale?: Locale }) {
+  const c = walkthrough[locale].form;
   const [v, setV] = useState(empty);
-  const { state, errors, validate, send, clearError } = useSubmission("demo-request");
+  const { state, errors: rawErrors, validate, send, clearError } = useSubmission("demo-request");
+  const errors: Record<string, string> = Object.fromEntries(
+    Object.entries(rawErrors).map(([field, message]) => [field, c.errors?.[field] ?? message]),
+  );
 
   const set = (k: keyof typeof empty) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setV((s) => ({ ...s, [k]: e.target.value }));
@@ -29,11 +34,8 @@ export function DemoRequestForm() {
 
   if (state.phase === "success") {
     return (
-      <Success state={state} title="Request received">
-        <p>
-          Thanks, {v.contactName.split(" ")[0]}. We&apos;ll email {v.email} within two working days to find a time that suits
-          you.
-        </p>
+      <Success state={state} title={c.successTitle} reference={c.reference} home={c.home} homePath={c.homePath}>
+        <p>{c.success(v.contactName.trim().split(" ")[0], v.email)}</p>
       </Success>
     );
   }
@@ -43,30 +45,32 @@ export function DemoRequestForm() {
 
   return (
     <form className={styles.form} onSubmit={onSubmit} noValidate aria-busy={sending}>
-      {state.phase === "failed" && <Failure state={state} />}
-      {errorCount > 1 && <FormBanner tone="error">{t.forms.errors.fixFields}</FormBanner>}
+      {state.phase === "failed" && <Failure state={state} generic={c.generic} unavailable={c.unavailable} />}
+      {errorCount > 1 && <FormBanner tone="error">{c.fixFields}</FormBanner>}
       <div className={styles.row2}>
-        <TextField name="contactName" label="Your name" autoComplete="name" value={v.contactName} onChange={set("contactName")} error={errors.contactName} />
-        <TextField name="companyName" label="Company" autoComplete="organization" value={v.companyName} onChange={set("companyName")} error={errors.companyName} />
+        <TextField name="contactName" label={c.contactName} autoComplete="name" value={v.contactName} onChange={set("contactName")} error={errors.contactName} />
+        <TextField name="companyName" label={c.companyName} autoComplete="organization" value={v.companyName} onChange={set("companyName")} error={errors.companyName} />
       </div>
       <div className={styles.row2}>
-        <TextField name="email" type="email" label="Business email" autoComplete="email" inputMode="email" placeholder="name@company.com" value={v.email} onChange={set("email")} error={errors.email} />
-        <TextField name="phone" type="tel" label="Phone" optional autoComplete="tel" inputMode="tel" value={v.phone} onChange={set("phone")} error={errors.phone} />
+        <TextField name="email" type="email" label={c.email} autoComplete="email" inputMode="email" placeholder={c.emailPlaceholder} value={v.email} onChange={set("email")} error={errors.email} />
+        <TextField name="phone" type="tel" label={c.phone} optional optionalLabel={c.optional} autoComplete="tel" inputMode="tel" value={v.phone} onChange={set("phone")} error={errors.phone} />
       </div>
-      <TextField name="country" label="Country" autoComplete="country-name" value={v.country} onChange={set("country")} error={errors.country} />
+      <TextField name="country" label={c.country} autoComplete="country-name" value={v.country} onChange={set("country")} error={errors.country} />
       <TextArea
         name="message"
-        label="What would you like to see?"
+        label={c.message}
         optional
-        placeholder="We sell tiles and sanitary products from two showrooms and want to stop tracking reservations in Excel."
+        optionalLabel={c.optional}
+        placeholder={c.messagePlaceholder}
         value={v.message}
         onChange={set("message")}
         error={errors.message}
       />
       <Consent
+        text={c.consent}
         checked={v.consent}
-        onChange={(c) => {
-          setV((s) => ({ ...s, consent: c }));
+        onChange={(checked) => {
+          setV((s) => ({ ...s, consent: checked }));
           clearError("consent");
         }}
         error={errors.consent}
@@ -74,7 +78,7 @@ export function DemoRequestForm() {
       <Honeypot />
       <div className={styles.actions}>
         <button type="submit" className="btn" disabled={sending}>
-          {sending ? t.forms.sending : t.cta.bookWalkthrough}
+          {sending ? c.sending : c.submit}
         </button>
       </div>
     </form>

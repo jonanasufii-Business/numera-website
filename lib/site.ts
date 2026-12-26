@@ -45,17 +45,19 @@ export const footerNav = [
 ] as const;
 
 /** Pages listed in the sitemap. Change `updated` when the page's content changes, not on every deploy. */
-export const sitemapPages: Array<{ path: string; updated: string; languages?: boolean }> = [
-  { path: "", updated: "2026-12-25", languages: true },
-  { path: "/sq", updated: "2026-12-25", languages: true },
-  { path: "/mk", updated: "2026-12-25", languages: true },
+export const sitemapPages: Array<{ path: string; updated: string; languages?: "home" | "walkthrough" }> = [
+  { path: "", updated: "2026-12-25", languages: "home" },
+  { path: "/sq", updated: "2026-12-25", languages: "home" },
+  { path: "/mk", updated: "2026-12-25", languages: "home" },
   { path: "/why-numera", updated: "2026-12-25" },
   { path: "/platform", updated: "2026-12-25" },
   { path: "/features", updated: "2026-12-25" },
   { path: "/solutions", updated: "2026-12-25" },
   { path: "/solutions/construction-materials", updated: "2026-12-25" },
   { path: "/about", updated: "2026-12-25" },
-  { path: "/walkthrough", updated: "2026-12-25" },
+  { path: "/walkthrough", updated: "2026-12-26", languages: "walkthrough" },
+  { path: "/sq/walkthrough", updated: "2026-12-26", languages: "walkthrough" },
+  { path: "/mk/walkthrough", updated: "2026-12-26", languages: "walkthrough" },
   { path: "/apply", updated: "2026-12-25" },
   { path: "/contact", updated: "2026-12-25" },
 ];
